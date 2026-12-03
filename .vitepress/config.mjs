@@ -12,6 +12,7 @@ export default defineConfig({
       { text: "Overview", link: "/" },
       { text: "Competitors", link: "/competitors" },
       { text: "Brand & Positions", link: "/brand-studio" },
+      { text: "Plan", link: "/plan" },
       { text: "Peer Review & Team", link: "/peer-feedback" },
     ],
     sidebar: [
@@ -23,6 +24,10 @@ export default defineConfig({
           { text: "Positions, Personas & Brand Studio", link: "/brand-studio" },
           { text: "Team Roles & Peer Feedback", link: "/peer-feedback" },
         ],
+      },
+      {
+        text: "Plan",
+        items: [{ text: "Two Ways to Get an Estimate", link: "/plan" }],
       },
     ],
     socialLinks: [
