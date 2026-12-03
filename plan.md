@@ -2,7 +2,7 @@
 
 Step 2 of the shared ClubThread Quotes record. It builds on the [research](./), the [competitor notes](./competitors.md) and the [brand and positions](./brand-studio.md).
 
-**Status, 2026-12-03:** AI draft by Claude for Minh's planning branch (`Minh-Planning`). Jivitesh is drafting his own plan on his branch; the team merges one. Every line marked **Team: pending** still needs a decision from both of us. No app code is written yet.
+**Status, 2026-12-03:** AI draft by Claude for Minh's planning branch (`Minh-Planning`). Jivitesh's own plan is on `main` ([PR #12](https://github.com/JivExperimenters/group-business/pull/12)); the team merges one. Every line marked **Team: pending** still needs a decision from both of us. No app code is written yet.
 
 **What A and B mean on this page:** the two versions of the site we will build and compare for the same task. [A is "Estimate Beside the Form" and B is "Date First, Three Steps"](#two-ways-to-do-the-same-task). They are not the two visual directions in the brand brief; we pick one look and use it for both versions.
 
@@ -148,6 +148,8 @@ All checks are **planned, not run**. Each one runs the same way in A and B. "Tod
 | Version B | `https://jivexperimenters.github.io/group-business/app/b.html` |
 | Shop Requests | `https://jivexperimenters.github.io/group-business/app/shop.html` |
 
+Each app page ends with a small footer link to this record and the issues for its tasks.
+
 The app pages are plain HTML, CSS and JavaScript in `public/app/`. VitePress copies `public/` into the published site as it is, so the docs site and the prototype deploy together with no new dependency. The rules in `quote.js` get small tests run with Node's built-in test runner (`node --test`), also no new dependency.
 
 **Fix first (task T0):** main has two GitHub Pages workflows that both deploy on every push. On the last deploy (2026-11-16) the Jekyll one won and the VitePress one was cancelled; on 2026-12-03 the live site was Jekyll's plain render (`generator: Jekyll v3.10.0`), not the VitePress site. Jekyll would also publish `public/app/a.html` at a different address than VitePress. We keep one workflow before building.
@@ -212,8 +214,8 @@ Totals: Jivitesh 11, Minh 12. If a task runs long, we move one review or check a
 
 | Member | GitHub | Contribution to the Plan |
 | --- | --- | --- |
-| Jivitesh Duddu | [@JivExperimenters](https://github.com/JivExperimenters) | Drafting his own plan on his branch (pending); answered review issues #6 to #8 in [PR #9](https://github.com/JivExperimenters/group-business/pull/9), which this plan builds on. |
-| Minh Nguyen | [@mnguyenht](https://github.com/mnguyenht) | Directed this AI draft on `Minh-Planning`; opened review issues #6 to #8; retested the fixes on the live site. |
+| Jivitesh Duddu | [@JivExperimenters](https://github.com/JivExperimenters) | Wrote his own plan, merged to `main` in [PR #12](https://github.com/JivExperimenters/group-business/pull/12); reviewing this plan's decisions and task split in [#13](https://github.com/JivExperimenters/group-business/issues/13); answered review issues #6 to #8 in [PR #9](https://github.com/JivExperimenters/group-business/pull/9), which this plan builds on. |
+| Minh Nguyen | [@mnguyenht](https://github.com/mnguyenht) | Directed this AI draft on `Minh-Planning` ([#15](https://github.com/JivExperimenters/group-business/issues/15)) and approved decisions D1 to D8; owns the real-peer check ([#14](https://github.com/JivExperimenters/group-business/issues/14)); opened review issues #6 to #8 and retested the fixes on the live site. |
 
 ## Peer Explains the Task Back
 
@@ -246,3 +248,11 @@ Totals: Jivitesh 11, Minh 12. If a task runs long, we move one review or check a
 ## AI Use
 
 Claude (an AI assistant) drafted this page on 2026-12-03 from the README, competitors.md, brand-studio.md, peer-feedback.md, docs/index.md and the class Plan pages. It rechecked the Custom Ink quote page and Bonfire's custom page live, viewed the two MoMA records above, and tried NJIT's procurement manual (403) and Cooper Hewitt's Greiman record (blocked by a bot check, not attempted further). No form was submitted. The team's decisions are the rows marked pending above.
+
+## Tracking Issues
+
+Who did and reviewed what, as GitHub issues:
+
+- **Research:** [#6](https://github.com/JivExperimenters/group-business/issues/6), [#7](https://github.com/JivExperimenters/group-business/issues/7), [#8](https://github.com/JivExperimenters/group-business/issues/8), opened by Minh and fixed by Jivitesh in [PR #9](https://github.com/JivExperimenters/group-business/pull/9).
+- **Plan:** [#15](https://github.com/JivExperimenters/group-business/issues/15) Minh's draft · [#13](https://github.com/JivExperimenters/group-business/issues/13) Jivitesh's review of D1 to D8 and the task split · [#14](https://github.com/JivExperimenters/group-business/issues/14) real peer explains the task back · [PR #12](https://github.com/JivExperimenters/group-business/pull/12) Jivitesh's plan on `main`.
+- **Build:** one issue per task, T0 to T11, opened once the task split is agreed.
