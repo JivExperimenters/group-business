@@ -219,7 +219,7 @@ Totals: Jivitesh 11, Minh 12. If a task runs long, we move one review or check a
 
 ## Peer Explains the Task Back
 
-**Not done yet.** The class asks for a real peer; an AI roleplay of Devon can suggest questions but does not count.
+**Done 2026-12-03** with a classmate outside the team; the full answer and its comparison are in [#14](https://github.com/JivExperimenters/group-business/issues/14#issuecomment-7390827782). The class asks for a real peer; an AI roleplay of Devon can suggest questions but does not count.
 
 - **Task card to show the peer:** "You're the treasurer of a 40-member club. Your event is in three weeks. Find out what 40 two-color shirts would cost and save a request you could attach to a funding form."
 - **Ask:** "In your own words: who is this for, what are they trying to get done, and what should they see at the end?"
@@ -227,7 +227,7 @@ Totals: Jivitesh 11, Minh 12. If a task runs long, we move one review or check a
 
 | Date | Peer (GitHub username, with permission) | Their explanation (short, their words) | What we changed |
 | --- | --- | --- | --- |
-| Not yet | | | |
+| 2026-12-03 | A classmate (username to add, with permission) | "I need to find out how much money I need to set spend on the 40 shirts", "I make an itemized list of the prices", "I give that list to the student government", "if approved then I use the money to buy the shirts". Also: collect every member's size first, and compare bulk shirt companies. | Not decided yet. The date check and the saved receipt did not come up, and sizes came up twice; the proposed changes are listed in [#14](https://github.com/JivExperimenters/group-business/issues/14#issuecomment-7390827782). |
 
 ## Feedback That Shaped This Plan
 
