@@ -4,8 +4,10 @@
 **Repository:** [JivExperimenters/group-business](https://github.com/JivExperimenters/group-business) ·
 **Plan:** [Two Ways to Get an Estimate](./plan.md) · **Tracking issue:** [#31](https://github.com/JivExperimenters/group-business/issues/31)
 
-**Status, December 6, 2026:** Version B, the shared code, the look and the price-rule tests are built. The price rules
-(`quote.js`, T3), Version A (T5) and Shop Requests (T7) are scaffolded and not built yet. The peer test and the launch
+**Status, December 6, 2026:** the app was rebuilt in Vite, React, TypeScript, Tailwind and shadcn/ui (D13,
+[#35](https://github.com/JivExperimenters/group-business/issues/35)). Version B, the shared code, the look and the
+price-rule tests are built. The price rules (`quote.js`, T3), Version A (T5) and Shop Requests (T7) are scaffolded and
+not built yet. The peer test and the launch
 choice have not happened yet. Every price on every page is a made-up demo price.
 
 ## Live Versions
@@ -17,8 +19,8 @@ These links work once the build branch is merged and the site redeploys.
 | Version A: Estimate Beside the Form | [app/a.html](https://jivexperimenters.github.io/group-business/app/a.html) | Scaffold. Wiring and layout are T5 ([#25](https://github.com/JivExperimenters/group-business/issues/25)). |
 | Version B: Date First, Three Steps | [app/b.html](https://jivexperimenters.github.io/group-business/app/b.html) | Built. Shows "quote.js is not built yet" until T3 lands. |
 | Shop Requests | [app/shop.html](https://jivexperimenters.github.io/group-business/app/shop.html) | Scaffold. The list is T7 ([#27](https://github.com/JivExperimenters/group-business/issues/27)). |
-| Style Guide | [app/styleguide.html](https://jivexperimenters.github.io/group-business/app/styleguide.html) | Built. Drawn from the same `style.css` as the app. |
-| Hero previews | [Modernist](https://jivexperimenters.github.io/group-business/explorations/hero-modernist.html) · [Postmodern](https://jivexperimenters.github.io/group-business/explorations/hero-postmodern.html) | Built. Modernist chosen (D12, provisional). |
+| Style Guide | [app/styleguide.html](https://jivexperimenters.github.io/group-business/app/styleguide.html) | Built. Reads its colors live from the same `app/src/index.css` as the app. |
+| Hero previews | [Modernist](https://jivexperimenters.github.io/group-business/explorations/hero-modernist.html) · [Postmodern](https://jivexperimenters.github.io/group-business/explorations/hero-postmodern.html) | Built. Modernist chosen (D12), then replaced by the warm campus look (D13). |
 
 ## The Task, and What Stays the Same
 
@@ -33,12 +35,12 @@ prices, saved data and look are the same in both. A check in the browser confirm
 ```bash
 git clone https://github.com/JivExperimenters/group-business.git
 cd group-business
-npm ci
+npm ci && npm ci --prefix app
 npm test            # price-rule and storage tests
-npm run docs:dev    # then open the printed address + app/b.html
+npm run app:dev     # then open http://localhost:5173/group-business/app/b.html
 ```
 
-The app is plain HTML, CSS and JavaScript modules in `public/app/`; the file map with owners is in
+The app is a Vite, React, TypeScript, Tailwind and shadcn/ui project in `app/`; the file map with owners is in
 [AGENTS.md](https://github.com/JivExperimenters/group-business/blob/main/AGENTS.md). Requests are saved only in the
 visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 
