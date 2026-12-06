@@ -1,4 +1,0 @@
-/* Version A only. Task T5, issue #25.
-   TODO: .a-layout puts the form and the estimate panel (aside) side by side on wide screens,
-   with the panel staying in view while the visitor scrolls the form. Below about 900px they stack.
-   Use the tokens in style.css (var(--s4), var(--rule) …); styleguide.html shows them all. */
