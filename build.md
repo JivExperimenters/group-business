@@ -4,10 +4,11 @@
 **Repository:** [JivExperimenters/group-business](https://github.com/JivExperimenters/group-business) ·
 **Plan:** [Two Ways to Get an Estimate](./plan.md) · **Tracking issue:** [#31](https://github.com/JivExperimenters/group-business/issues/31)
 
-**Status, December 6, 2026:** this working branch contains the Vite + React + TypeScript + Tailwind rebuild in `app/`,
-including A, B, Shop Requests, the home page, and the style guide. The app's production build passes. The combined docs
-build, Node tests, browser checks, teammate review, peer test, and launch choice are still pending. Every price shown is
-a made-up demo price.
+**Status, December 6, 2026:** the app was rebuilt in Vite, React, TypeScript, Tailwind and shadcn/ui (D13,
+[#35](https://github.com/JivExperimenters/group-business/issues/35)). Version B, the shared code, the look and the
+price-rule tests are built. The price rules (`quote.js`, T3), Version A (T5) and Shop Requests (T7) are scaffolded and
+not built yet. The peer test and the launch
+choice have not happened yet. Every price on every page is a made-up demo price.
 
 ## Live Versions
 
@@ -15,11 +16,11 @@ These links work once the build branch is merged and the site redeploys.
 
 | Page | Live link | Built? |
 | --- | --- | --- |
-| Version A: Estimate Beside the Form | [app/a.html](https://jivexperimenters.github.io/group-business/app/a.html) | Built in this branch; review and browser checks pending ([#25](https://github.com/JivExperimenters/group-business/issues/25)). |
-| Version B: Date First, Three Steps | [app/b.html](https://jivexperimenters.github.io/group-business/app/b.html) | Built in this branch; review and browser checks pending ([#26](https://github.com/JivExperimenters/group-business/issues/26)). |
-| Shop Requests | [app/shop.html](https://jivexperimenters.github.io/group-business/app/shop.html) | Built in this branch; review and browser checks pending ([#27](https://github.com/JivExperimenters/group-business/issues/27)). |
-| Style Guide | [app/styleguide.html](https://jivexperimenters.github.io/group-business/app/styleguide.html) | Rebuilt in this branch from the warm-campus design system ([#35](https://github.com/JivExperimenters/group-business/issues/35)). |
-| Hero previews | [Modernist](https://jivexperimenters.github.io/group-business/explorations/hero-modernist.html) · [Postmodern](https://jivexperimenters.github.io/group-business/explorations/hero-postmodern.html) | Built. Modernist chosen (D12, provisional). |
+| Version A: Estimate Beside the Form | [app/a.html](https://jivexperimenters.github.io/group-business/app/a.html) | Scaffold. Wiring and layout are T5 ([#25](https://github.com/JivExperimenters/group-business/issues/25)). |
+| Version B: Date First, Three Steps | [app/b.html](https://jivexperimenters.github.io/group-business/app/b.html) | Built. Shows "quote.js is not built yet" until T3 lands. |
+| Shop Requests | [app/shop.html](https://jivexperimenters.github.io/group-business/app/shop.html) | Scaffold. The list is T7 ([#27](https://github.com/JivExperimenters/group-business/issues/27)). |
+| Style Guide | [app/styleguide.html](https://jivexperimenters.github.io/group-business/app/styleguide.html) | Built. Reads its colors live from the same `app/src/index.css` as the app. |
+| Hero previews | [Modernist](https://jivexperimenters.github.io/group-business/explorations/hero-modernist.html) · [Postmodern](https://jivexperimenters.github.io/group-business/explorations/hero-postmodern.html) | Built. Modernist chosen (D12), then replaced by the warm campus look (D13). |
 
 ## The Task, and What Stays the Same
 
@@ -34,33 +35,17 @@ prices, saved data and look are the same in both. A check in the browser confirm
 ```bash
 git clone https://github.com/JivExperimenters/group-business.git
 cd group-business
-npm ci
-npm --prefix app ci
-npm test                # quote and storage tests
-npm run docs:build      # builds the app, then the docs site and combined output
-npm run docs:dev        # run the docs site
-npm --prefix app run dev # run the app directly during development
+npm ci && npm --prefix app ci
+npm test                   # price-rule and storage tests
+npm --prefix app run dev   # then open http://localhost:5173/group-business/app/b.html
+npm run docs:build         # builds the app and the docs site into .vitepress/dist
 ```
 
-App source is in `app/src/`; quote and storage logic plus their test files are in `app/src/lib/`. The file map and
-workflow are in [AGENTS.md](https://github.com/JivExperimenters/group-business/blob/main/AGENTS.md). Requests are saved
-only in the visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
+The app is a Vite, React, TypeScript, Tailwind and shadcn/ui project in `app/`; the file map with owners is in
+[AGENTS.md](https://github.com/JivExperimenters/group-business/blob/main/AGENTS.md). Requests are saved only in the
+visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 
 ## Check Results
-
-### Current React app branch
-
-| Check | Run? | Result |
-| --- | --- | --- |
-| `npm --prefix app run build` | Run, December 6 | TypeScript check and Vite production build passed; five HTML entries and local font assets emitted. |
-| `npm run docs:build` | Run, December 6 | App production build and VitePress build passed; combined output includes the five app pages under `.vitepress/dist/app/`. |
-| `npm test` | Not run | Quote and storage tests have not been run against this branch. |
-| A/B flows, Shop Requests, keyboard and 375px phone checks | Not run | Requires browser review of the rebuilt app; see [#28](https://github.com/JivExperimenters/group-business/issues/28) and [#29](https://github.com/JivExperimenters/group-business/issues/29). |
-| Uncoached peer test and launch choice | Not run | Requires a student outside the team and both teammates' decisions; see [#30](https://github.com/JivExperimenters/group-business/issues/30) and [#31](https://github.com/JivExperimenters/group-business/issues/31). |
-
-### Historical checks against the superseded plain-HTML app
-
-The following notes predate the React rebuild and do not verify the current implementation.
 
 | Check | Run? | Result |
 | --- | --- | --- |
@@ -101,6 +86,5 @@ Not made yet. The plan predicted A (D3). We choose after the peer test, and each
 | Version A (T5) | Jivitesh (page markup from Minh) | Minh | [#25](https://github.com/JivExperimenters/group-business/issues/25) |
 | Version B (T6) | Minh | Jivitesh | [#26](https://github.com/JivExperimenters/group-business/issues/26) |
 | Shop Requests (T7) | Jivitesh (page markup from Minh) | Minh | [#27](https://github.com/JivExperimenters/group-business/issues/27) |
-| React rebuild, design system, app build integration (D13) | Working branch implementation | Team review pending | [#35](https://github.com/JivExperimenters/group-business/issues/35) |
 
 "Checked by" means the reviewer has approved the PR; until then it is planned.

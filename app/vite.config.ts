@@ -1,14 +1,23 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
-import { resolve } from "node:path";
+import { resolve } from "node:path"
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
 
+const page = (name: string) => resolve(import.meta.dirname, `${name}.html`)
+
+// The app is published inside the docs site at /group-business/app/, one HTML file per page.
+// Source: https://vite.dev/guide/build#multi-page-app
 export default defineConfig({
-  base: "./",
+  base: "/group-business/app/",
   plugins: [react(), tailwindcss()],
-  build: {
-    outDir: resolve(__dirname, "dist"),
-    emptyOutDir: true,
-    rollupOptions: { input: { index: resolve(__dirname, "index.html"), a: resolve(__dirname, "a.html"), b: resolve(__dirname, "b.html"), shop: resolve(__dirname, "shop.html"), styleguide: resolve(__dirname, "styleguide.html") } },
+  resolve: {
+    alias: { "@": resolve(import.meta.dirname, "src") },
   },
-});
+  input: {
+    index: page("index"),
+    a: page("a"),
+    b: page("b"),
+    shop: page("shop"),
+    styleguide: page("styleguide"),
+  },
+})
