@@ -33,8 +33,9 @@ export function Hero({ onStart }: { onStart?: () => void }) {
             Enter five shirt details to get an itemized demo estimate and see if the shirts can arrive in time.
             Nothing is printed or charged.
           </p>
+          {/* Deferred so the browser's jump to #estimate-form finishes first, or it steals the focus. */}
           <Button size="xl" asChild>
-            <a href="#estimate-form" onClick={onStart}>
+            <a href="#estimate-form" onClick={onStart ? () => window.setTimeout(onStart, 0) : undefined}>
               Start Your Estimate
               <ArrowRight data-icon="inline-end" className="size-5" aria-hidden="true" />
             </a>

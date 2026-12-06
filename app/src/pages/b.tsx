@@ -179,7 +179,7 @@ function VersionB() {
   }
 
   function startEstimate() {
-    ;(record ? receiptRef : headingRef).current?.focus()
+    ;(record ? receiptRef : headingRef).current?.focus({ preventScroll: true })
   }
 
   return (
@@ -268,7 +268,7 @@ function VersionB() {
           )}
         </section>
 
-        <div className="mx-auto mt-16 max-w-3xl">
+        <div className="mx-auto mt-16 max-w-2xl">
           <MyRequests refreshKey={refreshKey} />
         </div>
       </div>
