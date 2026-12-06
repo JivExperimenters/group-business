@@ -4,6 +4,8 @@ A quote-request site for student clubs that need custom shirts for an event: the
 
 > This is the retained November 16 first-draft site walk-through. The current research record and decisions are in the [README](../README.md). This page's original comparison (including ooShirts), Jordan/Sam personas, and undecided audience are historical and superseded by the README's Custom Ink/Bonfire/Printful comparison, Devon/Elena persona hypotheses, and Position A. Delivery/rush observations and Boise State approval-process context are retained as dated research notes, not current product decisions.
 
+For contribution history, issue-linked review, and the current documentation map, see [#16](https://github.com/JivExperimenters/group-business/issues/16), [#17](https://github.com/JivExperimenters/group-business/issues/17), and [#18](https://github.com/JivExperimenters/group-business/issues/18).
+
 **Status at the time of this snapshot:** first draft written by Claude (an AI assistant) on 2026-11-16. The team had not yet recorded an audience choice or reviewed the sources.
 
 ## The question

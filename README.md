@@ -32,7 +32,7 @@ Full dated observations and source-to-feature traces are in **[competitors.md](.
 
 * **Persona Hypothesis 1 (Primary — Untested Assumption): "Devon, 21 — Campus Club Treasurer"** — Needs to submit an itemized T-shirt cost estimate for 40 club shirts (2-color front logo) to a student senate budget board 3 weeks before an engineering hackathon. *Simulated quote need (not an interview): "I need a PDF/receipt breakdown showing blank cost, print-color fee, and delivery date so our advisor can approve the budget."*
 * **Persona Hypothesis 2 (Secondary — Untested Assumption): "Elena, 28 — Local Print Shop Coordinator"** — Reviews incoming club quote requests in a shop queue (`Pending / Quoted / Approved`) and checks whether the club's requested event date is feasible before committing press time.
-* **Brand Studio Direction (Reusing [IS117 Brand Studio](https://github.com/JivExperimenters/is117-brand-studio) & [T-Shirt Research](https://github.com/JivExperimenters/T-Shirt) — see [brand-studio.md](./brand-studio.md)):** Restrained **Modernist** utilitarian layout (clean tabular quote breakdown, clear demo badges) with **Sage + Everyperson** brand character (helpful, transparent estimator) and **two honest persuasion elements** (explicit **Demo Estimate** labeling with zero hidden setup fees, and transparent turnaround feasibility checks).
+* **Brand Studio Direction (see [brand-studio.md](./brand-studio.md)):** **Warm campus** layout: a cream page, white rounded cards, a campus-green accent, and locally bundled Figtree. It uses clear demo labels and turnaround checks without unsupported promises.
 
 ## 4. How One Research Finding Leads to a Proposed Feature & Planned Check
 
@@ -49,4 +49,12 @@ This project is built by a **2-person team**, dividing **Design, Development, an
 | **Jivitesh Duddu (`@JivExperimenters`)** | **Development, Architecture & Co-QA** | Created `JivExperimenters/group-business`, set up VitePress + GitHub Pages, audited [Custom Ink](https://www.customink.com/help_center/get-a-price-quote) and [Printful](https://www.printful.com/bulk-custom-t-shirts), adapted our [IS117 Brand Studio](https://github.com/JivExperimenters/is117-brand-studio) & [T-Shirt](https://github.com/JivExperimenters/T-Shirt) order-persistence patterns for club quotes, and cross-reviews Teammate 2's Design/Bonfire PRs & issues. |
 | **Minh Nguyen (`@mnguyenht`)** | **Design, UX & Co-QA** | Audits [Bonfire](https://www.bonfire.com/tools/t-shirt-pricing-calculator/) and club quote UI patterns, designs the Modernist 5-field quote intake + itemized **`DEMO ESTIMATE`** receipt layout, runs the 15-second classmate verification check, and cross-reviews `@JivExperimenters`' research & quote-math issues. |
 
-*See **[peer-feedback.md](./peer-feedback.md)** for our GitHub Issues cross-review workflow and decision log.*
+The current application implementation uses Vite, React, TypeScript, Tailwind, and shared shadcn-style components in `app/`; see [build.md](./build.md) for setup and check status.
+
+See **[peer-feedback.md](./peer-feedback.md)** for our GitHub Issues cross-review workflow and decision log. The contribution index is tracked in [#16](https://github.com/JivExperimenters/group-business/issues/16), the issue-first review workflow in [#17](https://github.com/JivExperimenters/group-business/issues/17), and the documentation backlinks in [#18](https://github.com/JivExperimenters/group-business/issues/18).
+
+| Contribution issue | Files covered |
+| --- | --- |
+| [#16](https://github.com/JivExperimenters/group-business/issues/16): History index | `README.md`, `peer-feedback.md`, `docs/index.md` |
+| [#17](https://github.com/JivExperimenters/group-business/issues/17): Issue-first workflow | `README.md`, `peer-feedback.md` |
+| [#18](https://github.com/JivExperimenters/group-business/issues/18): Backlinks | `README.md`, `peer-feedback.md`, `docs/index.md` |
