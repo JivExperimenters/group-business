@@ -2,10 +2,12 @@
   "name": "clubthread-quotes-research",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev .",
     "docs:build": "vitepress build .",
-    "docs:preview": "vitepress preview ."
+    "docs:preview": "vitepress preview .",
+    "test": "node --test \"public/app/*.test.js\""
   },
   "devDependencies": {
     "vitepress": "^1.6.3"
