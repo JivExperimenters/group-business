@@ -53,7 +53,7 @@ visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 | --- | --- | --- |
 | `npm test`, December 6 | Run | 45 tests, **45 pass** (36 price rules, 9 storage), against Jivitesh's `quote.js` from #36. |
 | `npm --prefix app run build` (type check, then build) | Run | Passes. |
-| `npm --prefix app run lint` | Run | 0 errors, 12 warnings: fast-refresh notes on the page entry files, and saved data read inside an effect. |
+| `npm --prefix app run lint` | Run | 0 errors, 12 warnings: fast-refresh notes on the page files and two shadcn components, and state set inside effects (saved data, style guide colors). |
 | `npm run docs:build` | Run | Passes. The five app pages land in `.vitepress/dist/app` next to the docs site. |
 | S1 estimate, A and B | Run | $290.00, $7.25 per shirt; with back 1, $355.00, $8.88 (back print $50, setup $45). Same in both. |
 | S2 date check | Run in B; partly in A | B: 10 days is Rush (+15%, $43.50), total $333.50; 5 days is blocked with focus on the date. A: the timing note updates as the date is typed (30 days shows Standard). Rush and too-soon not yet tried in A. |

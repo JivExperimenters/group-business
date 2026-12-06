@@ -18,7 +18,7 @@ No requests to other sites (fonts, CDNs, analytics): the font is bundled from np
 
 | Path (under `app/`) | What it does | Owner (task) |
 | --- | --- | --- |
-| `src/lib/quote.js` | Price rules: `daysUntil`, `timingFor`, `validate`, `estimate`. Built; all 45 tests pass. Its types are in `quote.d.ts`. | Jivitesh (T3, #23) |
+| `src/lib/quote.js` | Price rules: `daysUntil`, `timingFor`, `validate`, `estimate`. Built; all 36 of its tests pass. Its types are in `quote.d.ts`. | Jivitesh (T3, #23) |
 | `src/lib/quote.test.js` | The tests `quote.js` must pass. They describe every rule, label and message. | Minh (T3 spec) |
 | `src/lib/storage.js` + `storage.test.js` | Saves requests in this browser (`clubthread:requests:v1`). | Minh (T4, #24) |
 | `src/lib/format.ts`, `form.ts`, `rules.ts`, `types.ts` | Money and date text, the field list, a safe way to call `quote.js`, shared types. | Minh (T4, #24) |

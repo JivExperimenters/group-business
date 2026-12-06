@@ -6,7 +6,7 @@ export default defineConfig({
     "IS117-007 Group Business Research: Campus Club Merch Quote & Estimate Assistant comparing Custom Ink, Bonfire, and Printful.",
   base: "/group-business/",
   rewrites: { "README.md": "index.md" },
-  // The React app in app/ is built on its own and copied in by deploy.yml.
+  // The React app in app/ is built on its own and copied in by scripts/build-docs.mjs.
   srcExclude: ["app/**"],
   themeConfig: {
     outline: { level: 2, label: "On This Page" },
