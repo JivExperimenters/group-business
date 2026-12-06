@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Preview: Postmodern | ClubThread Quotes</title>
+  <style>
+    /* Postmodern preview. One blue ink on cream; this page links no other stylesheet. */
+    :root {
+      --cream: #f6f1e4;
+      --ink: #1f3a93;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+    }
+    * { box-sizing: border-box; scrollbar-width: none; }
+    *::-webkit-scrollbar { display: none; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.5; overflow-wrap: break-word; overflow-x: clip; }
+    a:focus-visible, .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding: 0 24px; }
+    .tag { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: 0.875rem; }
+    .hero { position: relative; margin-top: 24px; padding: 48px 24px 24px; border: 2px solid var(--ink); }
+    h1 { max-width: 16ch; margin: 0 0 24px; font-size: clamp(2.25rem, 4vw + 1rem, 3.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+    .lede { max-width: 40rem; margin: 0 0 24px; font-size: 1.125rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 24px; border: 2px solid var(--ink);
+      background: var(--ink); color: var(--cream); font: inherit; font-weight: 700; text-decoration: none; transition: background-color 150ms, color 150ms;
+    }
+    .button:hover { background: var(--cream); color: var(--ink); }
+
+    /* Ruler strip: days until the event, 0 to 28. Rush is 7 to 13, Standard is 14 and up. */
+    .ruler { position: relative; margin: 48px 0 0; padding-bottom: 28px; border-right: 1px solid var(--ink); }
+    .zones { display: flex; height: 40px; border-top: 2px solid var(--ink); }
+    .zone { display: flex; align-items: center; padding-left: 8px; border-left: 1px solid var(--ink); font-family: var(--mono); font-size: 0.875rem; font-weight: 700; }
+    .zone span { padding: 0 4px; background: var(--cream); }
+    .zone-soon { width: 25%; }
+    .zone-rush { width: 25%; background-image: repeating-linear-gradient(135deg, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 7px); }
+    .zone-std { width: 50%; }
+    .ticks {
+      height: 16px;
+      background-image:
+        repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 25%),
+        repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent calc(100% / 28));
+      background-size: 100% 16px, 100% 8px;
+      background-repeat: no-repeat, repeat-x;
+    }
+    .marks { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 0.875rem; }
+    .marks li { position: absolute; bottom: 0; transform: translateX(-50%); }
+    .marks li:first-child { transform: none; padding-left: 2px; }
+    .marks li:last-child { transform: translateX(-100%); padding-right: 4px; }
+    .ruler-caption { margin: 8px 0 0; font-family: var(--mono); font-size: 0.875rem; }
+
+    /* Layered proofs: the estimate sits on two offset sheets. */
+    .stack { position: relative; margin: 64px 12px 32px 0; max-width: 40rem; isolation: isolate; }
+    .stack::before, .stack::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--ink); background: var(--cream); z-index: -1; }
+    .stack::before { transform: translate(12px, 10px) rotate(1.5deg); }
+    .stack::after { transform: translate(6px, 5px) rotate(-1deg); }
+    .panel { padding: 24px; border: 2px solid var(--ink); background: var(--cream); transform: rotate(0.6deg); }
+    .caption { display: inline-block; margin: 0 0 16px; padding: 4px 8px; border: 1px solid var(--ink); font-family: var(--mono); font-size: 0.875rem; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 0; border-bottom: 1px solid var(--ink); text-align: left; font-weight: 400; vertical-align: top; }
+    td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.total th, tr.total td { border-top: 3px double var(--ink); font-weight: 700; }
+    tr.per th, tr.per td { border-bottom: 0; font-weight: 700; }
+
+    h2 { margin: 0 0 16px; font-size: 1.5rem; line-height: 1.15; }
+    .notes { margin: 48px 0; max-width: 48rem; }
+    .notes h3 { margin: 24px 0 8px; font-size: 1.125rem; }
+    .notes p, .notes ul { margin: 0 0 16px; }
+    .notes a { color: var(--ink); }
+    @media (max-width: 480px) { .wrap { padding: 0 16px; } .hero { padding: 32px 16px 16px; } .panel { padding: 16px; } .zone { padding-left: 4px; } }
+    @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="tag">Hero Preview: Postmodern · Class demo: prices are made up</p>
+    <main id="main">
+      <section class="hero">
+        <h1>Price the shirts, then ask for the money.</h1>
+        <p class="lede">Enter five shirt details to get an itemized demo estimate and see if the shirts can arrive in time. Nothing is printed or charged.</p>
+        <a class="button" href="../app/b.html">Start Your Estimate</a>
+
+        <div class="ruler" role="img" aria-label="Timeline from 0 to 28 days before your event. Under 7 days is Too Soon, 7 to 13 days is Rush, 14 days or more is Standard.">
+          <div class="zones">
+            <div class="zone zone-soon"><span>Too Soon</span></div>
+            <div class="zone zone-rush"><span>Rush</span></div>
+            <div class="zone zone-std"><span>Standard</span></div>
+          </div>
+          <div class="ticks"></div>
+          <ol class="marks" aria-hidden="true">
+            <li style="left: 0%">0</li>
+            <li style="left: 25%">7</li>
+            <li style="left: 50%">14</li>
+            <li style="left: 75%">21</li>
+            <li style="left: 100%">28</li>
+          </ol>
+        </div>
+        <p class="ruler-caption">Days Until Your Event</p>
+      </section>
+
+      <section class="stack" aria-labelledby="sample">
+        <h2 id="sample" class="vh">Sample Estimate</h2>
+        <div class="panel">
+          <p class="caption">Sample demo estimate</p>
+          <table>
+            <caption class="vh">Sample demo estimate</caption>
+            <tbody>
+              <tr><th scope="row">Blank</th><td>$160.00</td></tr>
+              <tr><th scope="row">Front print</th><td>$100.00</td></tr>
+              <tr><th scope="row">Screen setup</th><td>$30.00</td></tr>
+              <tr><th scope="row">Standard timing</th><td>$0.00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr class="total"><th scope="row">Total</th><td>$290.00</td></tr>
+              <tr class="per"><th scope="row">Per shirt</th><td>$7.25</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="notes">
+        <h2 id="notes">Design Notes</h2>
+        <p><strong>Reference:</strong> April Greiman, <em>Does It Make Sense?</em> (Design Quarterly #133), 1986, <a href="https://www.moma.org/collection/works/172729">MoMA collection</a>.</p>
+        <h3>Design Choices</h3>
+        <ul>
+          <li>One blue ink on cream for everything, borders and text alike, like a single-color print proof.</li>
+          <li>The estimate sits on two offset, slightly rotated sheets (no more than 2 degrees), the layered look of overlapping proofs.</li>
+          <li>The ruler strip along the bottom of the hero doubles as the event-date timeline: Rush is 7 to 13 days, Standard is 14 and up. Small labels switch to a monospace font.</li>
+        </ul>
+        <h3>Intended Effect on Devon</h3>
+        <p>Devon is a club treasurer pricing shirts for a funding request. The ruler shows at a glance where his event date falls, so the date check feels like part of the estimate and not a separate warning.</p>
+        <h3>Risk</h3>
+        <p>The tilted sheets and the single ink are more playful than a funding request usually looks, and they could read as less serious to a treasurer who has to defend the numbers.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

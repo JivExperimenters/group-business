@@ -1,0 +1,69 @@
+// Saved quote requests, kept in the browser's localStorage so a request is still
+// there after a reload.
+//
+// Adapted from the class starter's prototype-storage.js (readRecords / saveRecord).
+// What changed:
+//   - one fixed key, "clubthread:requests:v1", instead of a key passed in
+//   - references start with "CTQ-" instead of "DEMO-"
+//   - every record gets a `savedAt` ISO timestamp and a `status` of "Pending"
+//   - the error message says "Saved requests in this browser can't be read."
+//   - invalid JSON becomes that same error (the starter let JSON.parse throw its own)
+//   - added clearRequests so the page can recover from unreadable data
+
+/** The one localStorage key this app uses. */
+export const STORAGE_KEY = "clubthread:requests:v1";
+
+/** The newest requests we keep; older ones fall off the end. */
+const MAX_REQUESTS = 30;
+
+/**
+ * Read every saved request, newest first.
+ * @param {Storage} [storage] Where to read from. Defaults to localStorage.
+ * @returns {object[]} The saved requests, or [] when nothing is saved yet.
+ * @throws {Error} "Saved requests in this browser can't be read." when the saved text
+ *   is not valid JSON or is not an array.
+ */
+export function readRequests(storage = localStorage) {
+  const saved = storage.getItem(STORAGE_KEY);
+  if (!saved) return [];
+
+  let requests;
+  try {
+    requests = JSON.parse(saved);
+  } catch {
+    throw new Error("Saved requests in this browser can't be read.");
+  }
+  if (!Array.isArray(requests)) {
+    throw new Error("Saved requests in this browser can't be read.");
+  }
+  return requests;
+}
+
+/**
+ * Save one request at the front of the list. Keeps at most 30 requests.
+ * Does not catch storage errors: if the browser blocks or has no room for the
+ * write, the error goes to the caller.
+ * @param {object} fields The request details (version, club, blank, quantity, and so on).
+ * @param {Storage} [storage] Where to save. Defaults to localStorage.
+ * @returns {object} The saved record: the fields plus `reference`, `savedAt` and `status`.
+ */
+export function saveRequest(fields, storage = localStorage) {
+  const reference = "CTQ-" + crypto.randomUUID().slice(0, 8).toUpperCase();
+  const record = {
+    reference,
+    savedAt: new Date().toISOString(),
+    ...fields,
+    status: "Pending",
+  };
+  const requests = [record, ...readRequests(storage)].slice(0, MAX_REQUESTS);
+  storage.setItem(STORAGE_KEY, JSON.stringify(requests));
+  return record;
+}
+
+/**
+ * Remove every saved request. Only touches this app's key.
+ * @param {Storage} [storage] Where to clear. Defaults to localStorage.
+ */
+export function clearRequests(storage = localStorage) {
+  storage.removeItem(STORAGE_KEY);
+}
