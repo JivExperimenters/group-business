@@ -161,7 +161,7 @@ All checks are **planned, not run**, until the Build record says otherwise. Each
 - **The lines are saved as shown,** so an old receipt keeps its numbers even if the demo prices change later. `kind` lets the page show the right "why" line under each cost.
 - **Dates:** `"2027-01-02"` is compared as a local calendar day. `new Date("2027-01-02")` reads it as midnight UTC, which is the evening before in New Jersey and would move the 14-day cut-off by a day. A test in `quote.test.js` checks this at 11:30 PM.
 - **How to find it after reload:** **My Requests** with **Find by Reference** on A and B, **Shop Requests** for the shop, or DevTools → Application → Local Storage → `https://jivexperimenters.github.io` → `clubthread:requests:v1`.
-- **States to handle:** empty form; a missing or invalid field; date too soon; a valid estimate; saved (receipt with reference); storage blocked or full ("Couldn't save in this browser. Your estimate is still here; print it instead.", never a false success); unreadable saved data (message plus **Clear Demo Data**); empty shop list.
+- **States to handle:** empty form; a missing or invalid field; date too soon; a valid estimate; saved (receipt with reference); storage blocked or full ("Couldn't save in this browser. Your estimate is still on this page.", never a false success); unreadable saved data (message plus **Clear Demo Data**); empty shop list.
 - **Reused code:** `storage.js` adapts `readRecords` and `saveRecord` from the class starter's [`prototype-storage.js`](https://github.com/kaw393939/is117-demo-days/tree/main/docs/public), changing the prefix to `CTQ-` and the key name.
 
 ## Where It Lives on GitHub Pages
@@ -179,7 +179,7 @@ Each app page ends with a small footer link to this record and the issues.
 
 The app is its own Vite project in `app/` (React, TypeScript, Tailwind, shadcn/ui; D13). `npm run docs:build` (run by `deploy.yml`) builds the app, builds the docs site, and copies the app into the published site at `/group-business/app/`, so both still deploy together. Until 2026-12-06 the app was plain HTML, CSS and JavaScript in `public/app/`; that version is in commit `63774a2`. The rules in `quote.js` and the saving in `storage.js` stay plain JavaScript with small tests run by Node's built-in test runner (`npm test`, which runs `node --test`). [`AGENTS.md`](https://github.com/JivExperimenters/group-business/blob/main/AGENTS.md) tells any coding assistant how to work in the repo.
 
-**Fix first (task T0, [#20](https://github.com/JivExperimenters/group-business/issues/20)):** main has two GitHub Pages workflows that both deploy on every push. On the last deploys the Jekyll one won; on 2026-12-03 and 2026-12-05 the live site was Jekyll's plain render (`generator: Jekyll v3.10.0`), not the VitePress site. Jekyll would also skip the app build, so the app pages would not appear at all. We keep one workflow before the links above go live. **Still open on 2026-12-06:** both workflows ran after #36 was merged (18:42), and the live `app/a.html` served the unbuilt page (its script points at `/src/main.tsx`), so the app pages showed nothing.
+**Fix first (task T0, [#20](https://github.com/JivExperimenters/group-business/issues/20)):** main has two GitHub Pages workflows that both deploy on every push. On the last deploys the Jekyll one won; on 2026-12-03 and 2026-12-05 the live site was Jekyll's plain render (`generator: Jekyll v3.10.0`), not the VitePress site. Jekyll would also skip the app build, so the app pages would not appear at all. We keep one workflow before the links above go live. On 2026-12-06 both workflows ran after #36 was merged (18:42), and the live `app/a.html` served the unbuilt page (its script points at `/src/main.tsx`), so the app pages showed nothing. **Fixed in #38:** Minh deleted the Jekyll workflow, so only `deploy.yml` publishes.
 
 ## Three Planned Checks
 
@@ -230,7 +230,7 @@ Each person designs, builds and tests, and nobody reviews their own task. Every 
 
 | Task | Issue | Stories | Owner | Reviewer | Effort | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
-| T0 Keep one Pages workflow | [#20](https://github.com/JivExperimenters/group-business/issues/20) | | Jivitesh | Minh | 1 | One workflow runs on main; the live site shows the VitePress nav. |
+| T0 Keep one Pages workflow | [#20](https://github.com/JivExperimenters/group-business/issues/20) | | Jivitesh (done by Minh in #38) | Jivitesh | 1 | One workflow runs on main; the live site shows the VitePress nav. |
 | T1 Two hero previews, identical copy; team picks one | [#21](https://github.com/JivExperimenters/group-business/issues/21) | Brand | Minh | Jivitesh | 2 | Both previews viewed at desktop and phone width; choice and reason recorded. |
 | T2 Wordmark, CSS variables, live style guide | [#22](https://github.com/JivExperimenters/group-business/issues/22) | Brand | Minh | Jivitesh | 2 | The style guide uses the same CSS file as A and B (`app/src/index.css` since D13). |
 | T3 `quote.js` price rules | [#23](https://github.com/JivExperimenters/group-business/issues/23) | S1, S2, S5 | Jivitesh (tests by Minh) | Minh | 3 | `npm test` green: $290.00, $355.00, $333.50, days 13 and 14, quantities 5, 12, 12.5, 300, 400; reviewer recomputes one receipt by hand. |

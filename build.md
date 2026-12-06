@@ -13,9 +13,8 @@ price on every page is a made-up demo price.
 
 ## Live Versions
 
-These links show the new app once this work is merged into main and the site redeploys. Until the second Pages
-workflow is removed (T0, [#20](https://github.com/JivExperimenters/group-business/issues/20)), a deploy can still put
-the unbuilt page live.
+`deploy.yml` publishes these from main. It has been the only Pages workflow since #38 deleted the Jekyll one (T0,
+[#20](https://github.com/JivExperimenters/group-business/issues/20)), which had been putting the unbuilt page live.
 
 | Page | Live link | Built? |
 | --- | --- | --- |
@@ -63,7 +62,7 @@ visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 | S4 Shop list | Run | One request from A (30 days) and one from B (10 days): newest first, Rush only on the 10-day one, Version A and B tags, still there after a reload. Clear Demo Data asks first with focus on Cancel; Escape returns focus to the button; Delete Demo Data empties storage, hides the button and moves focus to "No requests yet." |
 | S5 messages | Run in A; partly in B | A: an empty club and quantity 12.5 give the right messages, focus moves to the first wrong field, values stay, nothing is saved. B: a too-soon date names the field and moves focus. Quantities 5 and 400 not tried in the page; the tests cover the rule. |
 | Keyboard, Minh's own pass | Run | B: skip link, logo, Start Your Estimate, then the date; Enter moves between steps and saves. A: Start Your Estimate moves focus to the form heading; every field filled from the keyboard; focus lands on "Request Saved", and Start Another Estimate clears the form and returns focus to its heading. |
-| Widths, Minh's own pass | Run at 375, 768 and 1024px | All five pages: no sideways scroll. A shows the price card beside the form at 1024px and below it on phones, with the total repeated next to Save. Buttons, fields, footer links and the skip link are 44px or more. Not fixed yet: the home page's text links (24px tall) and the style guide's section links (19px). |
+| Widths, Minh's own pass | Run at 375, 768 and 1024px | All five pages: no sideways scroll. A shows the price card beside the form at 1024px and below it on phones, with the total repeated next to Save. Buttons, fields and links are 44px or more, apart from the style guide's Secondary and Ghost samples (40px), which the app doesn't use. |
 | Keyboard and phone, Jivitesh's check of A and B ([#28](https://github.com/JivExperimenters/group-business/issues/28), [#29](https://github.com/JivExperimenters/group-business/issues/29)) | Not run | Under D14 Minh built both versions, so Jivitesh checks both. |
 
 ## Uncoached Peer Test
@@ -81,7 +80,7 @@ Not made yet. The plan predicted A (D3). We choose after the peer test, and each
 | Piece | Built by | Checked by | Issue |
 | --- | --- | --- | --- |
 | Combined plan | Minh, from both plans | Jivitesh | [#19](https://github.com/JivExperimenters/group-business/issues/19) |
-| One Pages workflow (T0) | Jivitesh | Minh | [#20](https://github.com/JivExperimenters/group-business/issues/20) |
+| One Pages workflow (T0) | Publish script: Jivitesh (#36). Jekyll workflow removed: Minh (#38) | Each checks the other's half | [#20](https://github.com/JivExperimenters/group-business/issues/20) |
 | Hero previews (T1) | Minh | Jivitesh | [#21](https://github.com/JivExperimenters/group-business/issues/21) |
 | Look, logo, style guide (T2) | Minh | Jivitesh | [#22](https://github.com/JivExperimenters/group-business/issues/22) |
 | Price rules (T3) | Tests: Minh. Rules: Jivitesh ([#36](https://github.com/JivExperimenters/group-business/pull/36)) | Each checks the other's half | [#23](https://github.com/JivExperimenters/group-business/issues/23) |
