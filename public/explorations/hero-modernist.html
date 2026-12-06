@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Preview: Modernist | ClubThread Quotes</title>
+  <style>
+    /* Modernist preview. Tokens copied from app/style.css; this page links no other stylesheet. */
+    :root {
+      --paper: #ffffff;
+      --ink: #111111;
+      --ink-soft: #4b5563;
+      --rule: #d1d5db;
+      --grid: #eceef2;
+      --accent: #1f3a93;
+      --accent-ink: #ffffff;
+      --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --cell: 24px;
+    }
+    * { box-sizing: border-box; scrollbar-width: none; }
+    *::-webkit-scrollbar { display: none; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1rem; line-height: 1.5; overflow-wrap: break-word; }
+    a:focus-visible, .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding: 0 24px; }
+    .tag { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 0.875rem; color: var(--ink-soft); }
+    .hero {
+      margin-top: 24px; padding: 72px 24px; border: 1px solid var(--ink); background-color: var(--paper);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: var(--cell) var(--cell);
+    }
+    h1 { max-width: 14ch; margin: 0 0 24px; font-size: clamp(2.25rem, 4vw + 1rem, 3.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+    .lede { max-width: 40rem; margin: 0 0 24px; font-size: 1.125rem; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 24px; border: 1px solid var(--accent);
+      background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; text-decoration: none; transition: filter 150ms;
+    }
+    .button:hover { filter: brightness(0.9); }
+    h2 { margin: 0 0 16px; font-size: 1.5rem; line-height: 1.15; }
+    .panel-wrap { margin-top: 48px; max-width: 40rem; }
+    .panel {
+      padding: 24px; border: 1px solid var(--ink); background-color: var(--paper);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: var(--cell) var(--cell);
+    }
+    .caption { display: inline-block; margin: 0 0 16px; padding: 4px 8px; border: 1px solid var(--ink); background: var(--paper); font-size: 0.875rem; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 0; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; vertical-align: top; }
+    td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.total th, tr.total td { border-top: 2px solid var(--ink); font-weight: 700; }
+    tr.per th, tr.per td { border-bottom: 0; font-weight: 600; }
+    .notes { margin: 48px 0; max-width: 48rem; }
+    .notes h3 { margin: 24px 0 8px; font-size: 1.125rem; }
+    .notes p, .notes ul { margin: 0 0 16px; }
+    .notes a { color: var(--ink); }
+    .notes a:hover { color: var(--accent); }
+    @media (max-width: 480px) { .wrap { padding: 0 16px; } .hero { padding: 40px 16px; } .panel { padding: 16px; } }
+    @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="tag">Hero Preview: Modernist · Class demo: prices are made up</p>
+    <main id="main">
+      <section class="hero">
+        <h1>Price the shirts, then ask for the money.</h1>
+        <p class="lede">Enter five shirt details to get an itemized demo estimate and see if the shirts can arrive in time. Nothing is printed or charged.</p>
+        <a class="button" href="../app/b.html">Start Your Estimate</a>
+      </section>
+
+      <section class="panel-wrap" aria-labelledby="sample">
+        <h2 id="sample" class="vh">Sample Estimate</h2>
+        <div class="panel">
+          <p class="caption">Sample demo estimate</p>
+          <table>
+            <caption class="vh">Sample demo estimate</caption>
+            <tbody>
+              <tr><th scope="row">Blank</th><td>$160.00</td></tr>
+              <tr><th scope="row">Front print</th><td>$100.00</td></tr>
+              <tr><th scope="row">Screen setup</th><td>$30.00</td></tr>
+              <tr><th scope="row">Standard timing</th><td>$0.00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr class="total"><th scope="row">Total</th><td>$290.00</td></tr>
+              <tr class="per"><th scope="row">Per shirt</th><td>$7.25</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="notes">
+        <h2 id="notes">Design Notes</h2>
+        <p><strong>Reference:</strong> Wim Crouwel, <em>Vormgevers</em>, 1968, poster, <a href="https://www.moma.org/collection/works/8735">MoMA collection</a>.</p>
+        <h3>Design Choices</h3>
+        <ul>
+          <li>A faint square grid sits behind the hero and the estimate, as the visible grid does in the poster. The hero padding is a whole number of grid cells, so the headline starts on a line.</li>
+          <li>The headline is flush left and bold with tight leading, locked to the grid. Small type sits top left, as on the poster.</li>
+          <li>Every amount is in one right-aligned column with tabular numbers, so the total reads straight down the page.</li>
+          <li>Black and white, with the single blue accent kept for the one button.</li>
+        </ul>
+        <h3>Intended Effect on Devon</h3>
+        <p>Devon is a club treasurer pricing shirts for a funding request. The grid and the one numbers column read as a worksheet he can check line by line, which fits a task where he has to defend the figures to someone else.</p>
+        <h3>Risk</h3>
+        <p>The ruled look can feel cold or like a spreadsheet, so a first-time visitor may not feel invited to start.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
