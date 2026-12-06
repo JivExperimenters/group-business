@@ -23,7 +23,7 @@ const VERSIONS = [
   },
 ]
 
-const quietLink = "inline-flex items-center gap-2 rounded-4xl text-primary underline-offset-4 hover:underline"
+const quietLink = "inline-flex min-h-11 items-center gap-2 rounded-4xl text-primary underline-offset-4 hover:underline"
 
 function Home() {
   return (

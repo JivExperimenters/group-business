@@ -77,8 +77,8 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
                 <AlertDialogDescription>Delete the demo requests saved in this browser?</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel size="lg">Cancel</AlertDialogCancel>
-                <AlertDialogAction variant="destructive" size="lg" onClick={clearDemoData}>
+                <AlertDialogCancel size="xl">Cancel</AlertDialogCancel>
+                <AlertDialogAction variant="destructive" size="xl" onClick={clearDemoData}>
                   Delete Demo Data
                 </AlertDialogAction>
               </AlertDialogFooter>

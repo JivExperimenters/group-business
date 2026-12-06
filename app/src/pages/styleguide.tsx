@@ -185,7 +185,10 @@ function StyleGuide() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {SECTIONS.map(({ id, title }) => (
               <li key={id}>
-                <a href={`#${id}`} className="rounded-sm text-primary underline-offset-4 hover:underline">
+                <a
+                  href={`#${id}`}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm text-primary underline-offset-4 hover:underline"
+                >
                   {title}
                 </a>
               </li>
