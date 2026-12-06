@@ -13,6 +13,7 @@ export default defineConfig({
       { text: "Competitors", link: "/competitors" },
       { text: "Brand & Positions", link: "/brand-studio" },
       { text: "Plan", link: "/plan" },
+      { text: "Build", link: "/build" },
       { text: "Peer Review & Team", link: "/peer-feedback" },
     ],
     sidebar: [
@@ -27,7 +28,10 @@ export default defineConfig({
       },
       {
         text: "Plan",
-        items: [{ text: "Two Ways to Get an Estimate", link: "/plan" }],
+        items: [
+          { text: "Two Ways to Get an Estimate", link: "/plan" },
+          { text: "Build A/B Record", link: "/build" },
+        ],
       },
     ],
     socialLinks: [
