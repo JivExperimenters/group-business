@@ -109,7 +109,7 @@ function VersionA() {
         perShirtCents: quote.perShirtCents,
       })
     } catch {
-      setSaveProblem("Couldn't save in this browser. Your estimate is still here; print it instead.")
+      setSaveProblem("Couldn't save in this browser. Your estimate is still on this page.")
       return
     }
     setSaveProblem(null)
