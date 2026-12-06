@@ -2,7 +2,7 @@
 
 Step 2 of the shared ClubThread Quotes record. It builds on the [research](./), the [competitor notes](./competitors.md) and the [brand and positions](./brand-studio.md).
 
-**Status, 2026-12-05:** this is the **combined plan** that the Build follows ([#19](https://github.com/JivExperimenters/group-business/issues/19)). It merges Jivitesh's plan ([PR #12](https://github.com/JivExperimenters/group-business/pull/12)) and Minh's plan (branch `Minh-Planning`, [#15](https://github.com/JivExperimenters/group-business/issues/15)). [What Each Plan Brought](#what-each-plan-brought) shows where they differed and what we kept. Minh approved decisions D1 to D12. Jivitesh's answers are pending in [#13](https://github.com/JivExperimenters/group-business/issues/13).
+**Status, 2026-12-05:** this is the **combined plan** that the Build follows ([#19](https://github.com/JivExperimenters/group-business/issues/19)). It merges Jivitesh's plan ([PR #12](https://github.com/JivExperimenters/group-business/pull/12)) and Minh's plan (branch `Minh-Planning`, [#15](https://github.com/JivExperimenters/group-business/issues/15)). [What Each Plan Brought](#what-each-plan-brought) shows where they differed and what we kept. Minh approved decisions D1 to D13; D14 was agreed by both of us. Jivitesh's answers are pending in [#13](https://github.com/JivExperimenters/group-business/issues/13).
 
 **What A and B mean on this page:** the two versions of the site we build and compare for the same task. [A is "Estimate Beside the Form" and B is "Date First, Three Steps"](#two-ways-to-do-the-same-task). They are not the two visual directions in the brand brief; we pick one look and use it for both versions.
 
@@ -31,7 +31,7 @@ Both plans chose the same customer (Devon), the same finish line (an itemized de
 | Finding a request after reload | Type the reference into "Find Saved Quote" (US-4). | A **My Requests** list. | **Both:** My Requests, with a **Find by Reference** box. |
 | Hidden fees | A "$0.00 hidden fees" line. | Every fee on its own line. | **Both, as a brand rule:** every cost is its own line, with "No hidden fees: every cost is a line above." under the total. |
 | Reference format | `QT-1001`, counting up. | `CTQ-4F9A21C7`, random. | **Random `CTQ-`**, from the class starter's storage helper. A counter restarts after Clear Demo Data and could repeat a reference. |
-| Files | `public/version-a.html`, `public/quote-shared.js`. | `public/app/a.html`, `quote.js`, `storage.js`. | **`public/app/`**, one folder for the app, apart from the record pages. |
+| Files | `public/version-a.html`, `public/quote-shared.js`. | `public/app/a.html`, `quote.js`, `storage.js`. | **`public/app/`**, one folder for the app, apart from the record pages. Moved to its own Vite project in `app/` by D13. |
 | Storage key | `clubthread_quotes_v1` | `clubthread:requests:v1` | **`clubthread:requests:v1`.** The prefix keeps our data apart on the shared `jivexperimenters.github.io` origin. |
 | What to measure | Quote-to-save completion rate with Cloudflare Web Analytics (planned only). | Seconds to a saved request, and whether the peer can state the cost and timing in 15 seconds. | **Minh's stopwatch measure for class**; Jivitesh's completion rate as the measure after launch, since it needs a script and a privacy note. |
 | Persuasion | The **Demo Estimate** badge and the rush warning. | Reciprocity and Commitment (D4). | **D4.** The badge and the rush warning stay as honesty rules rather than persuasion, because neither is a Cialdini principle. |
@@ -47,7 +47,7 @@ Both plans chose the same customer (Devon), the same finish line (an itemized de
 | Character | Sage with an Everyperson base (research): explains why each cost exists, in student-budget words. |
 | Voice | Clear, plain, upfront. AI draft. **Team: pending.** Example line: "Each screen is set up once, so this fee is the same for 12 shirts or 300." |
 | Hero copy, identical in A and B | Headline: **"Price the shirts, then ask for the money."** Supporting line: "Enter five shirt details to get an itemized demo estimate and see if the shirts can arrive in time. Nothing is printed or charged." Button: "Start Your Estimate". Minh's draft, shortened on 2026-12-05 (D11). The line now names the date check, because nobody in the explain-back mentioned it ([#14](https://github.com/JivExperimenters/group-business/issues/14)). |
-| Visual direction 1 (chosen, provisional: Modernist) | Wim Crouwel, *Vormgevers* poster, 1968, [MoMA](https://www.moma.org/collection/works/8735). Viewed 2026-12-03: a visible square grid over a black top half, lettering built from grid cells, small type locked to the top-left. **Translation:** a faint grid behind the hero and the receipt, numbers aligned in one right-hand column, black and white with one ink-blue accent on the main button (D12). |
+| Visual direction 1 (chosen, provisional: Modernist) | Wim Crouwel, *Vormgevers* poster, 1968, [MoMA](https://www.moma.org/collection/works/8735). Viewed 2026-12-03: a visible square grid over a black top half, lettering built from grid cells, small type locked to the top-left. **Translation:** a faint grid behind the hero and the receipt, numbers aligned in one right-hand column, black and white with one ink-blue accent on the main button (D12). **Replaced on 2026-12-06 by the warm campus look (D13);** the research and both previews stay as the record of how we got there. |
 | Visual direction 2 (alternate: Postmodern) | April Greiman, *Does It Make Sense?* (Design Quarterly #133), 1986, [MoMA](https://www.moma.org/collection/works/172729). Viewed 2026-12-03: a long fold-out in one blue ink on cream, photo, pixel type and small text layered over each other, a ruler strip along the bottom edge. **Translation:** a single-ink "print proof" look, overlapping receipt panels, the ruler strip reused as the event-date timeline. |
 | How the two directions are used | Two hero previews with identical copy ([T1, #21](https://github.com/JivExperimenters/group-business/issues/21)). The one we keep styles **both** A and B, so the A/B comparison changes only the flow. |
 | Logo and style guide | A one-color SVG wordmark and a live style guide page built from the same `style.css` as A and B ([T2, #22](https://github.com/JivExperimenters/group-business/issues/22)). |
@@ -77,7 +77,7 @@ Where the rules come from: Custom Ink's quote form asks quantity, front colors a
 
 No quantity tiers: the setup fee already lowers the per-shirt price as the order grows (12 shirts with 2 front colors: $9.00 each; 100 shirts: $6.80 each). A print-price tier at 48 could make 48 shirts cost less in total than 47 (for example, $1.25 dropping to $0.90 per color: $335.50 for 47, $308.40 for 48), which reads like a bug in a demo.
 
-The rules live in `app/src/lib/quote.js`, and `app/src/lib/quote.test.js` pins every number on this page ([T3, #23](https://github.com/JivExperimenters/group-business/issues/23)).
+The rules live in one file, `app/src/lib/quote.js`, and `app/src/lib/quote.test.js` pins every number on this page ([T3, #23](https://github.com/JivExperimenters/group-business/issues/23)).
 
 ## Two Ways to Do the Same Task
 
@@ -89,7 +89,7 @@ Same customer, same five details, same prices, same receipt, same saved data, sa
 | Why it could work for Devon | His first question is "does it fit our budget?" He can switch 2 colors to 1 and watch the lines change, which is the Sage idea: the page shows why the price moves. | The deadline is the hard limit. He never prices an order that can't arrive in time. |
 | Risk | He may price everything before noticing a rush charge. On a phone the estimate falls below the form. | The price stays hidden until Step 3, like the design-first flows we criticized. More clicks. Moving focus between steps is harder to get right for keyboard users. |
 | Tools it needs | An `input` listener that re-runs the estimate; CSS grid, two columns on desktop and one on phones, with the total repeated under the Save button. | Three `<fieldset>` steps, one shown at a time; Next and Back buttons; focus moved to each step's heading; "Step 2 of 3" text. |
-| Shared tools | `quote.js` for the rules, `storage.js` for saving, `ui.js` for the estimate, receipt, errors and My Requests, `style.css` for the look, `localStorage`, print CSS. No framework, no build step for the app pages. | |
+| Shared tools | `quote.js` for the rules, `storage.js` for saving, the React components in `app/src/components/quote/` for the estimate, receipt, errors and My Requests, `app/src/index.css` and shadcn/ui for the look, `localStorage`, print CSS. Stack: Vite, React, TypeScript, Tailwind, shadcn/ui (D13). | |
 
 ```text
 A: Estimate Beside the Form                 B: Date First, Three Steps
@@ -161,25 +161,25 @@ All checks are **planned, not run**, until the Build record says otherwise. Each
 - **The lines are saved as shown,** so an old receipt keeps its numbers even if the demo prices change later. `kind` lets the page show the right "why" line under each cost.
 - **Dates:** `"2027-01-02"` is compared as a local calendar day. `new Date("2027-01-02")` reads it as midnight UTC, which is the evening before in New Jersey and would move the 14-day cut-off by a day. A test in `quote.test.js` checks this at 11:30 PM.
 - **How to find it after reload:** **My Requests** with **Find by Reference** on A and B, **Shop Requests** for the shop, or DevTools → Application → Local Storage → `https://jivexperimenters.github.io` → `clubthread:requests:v1`.
-- **States to handle:** empty form; a missing or invalid field; date too soon; a valid estimate; saved (receipt with reference); storage blocked or full ("Couldn't save in this browser. Your estimate is still here; print it instead.", never a false success); unreadable saved data (message plus **Clear Demo Data**); empty shop list.
+- **States to handle:** empty form; a missing or invalid field; date too soon; a valid estimate; saved (receipt with reference); storage blocked or full ("Couldn't save in this browser. Your estimate is still on this page.", never a false success); unreadable saved data (message plus **Clear Demo Data**); empty shop list.
 - **Reused code:** `storage.js` adapts `readRecords` and `saveRecord` from the class starter's [`prototype-storage.js`](https://github.com/kaw393939/is117-demo-days/tree/main/docs/public), changing the prefix to `CTQ-` and the key name.
 
 ## Where It Lives on GitHub Pages
 
 | Page | Planned link | File |
 | --- | --- | --- |
-| App index | `https://jivexperimenters.github.io/group-business/app/` | `app/index.html`, `app/src/App.tsx` |
-| Version A | `https://jivexperimenters.github.io/group-business/app/a.html` | `app/a.html`, `app/src/App.tsx` |
-| Version B | `https://jivexperimenters.github.io/group-business/app/b.html` | `app/b.html`, `app/src/App.tsx` |
-| Shop Requests | `https://jivexperimenters.github.io/group-business/app/shop.html` | `app/shop.html`, `app/src/pages/ShopPage.tsx` |
-| Style guide | `https://jivexperimenters.github.io/group-business/app/styleguide.html` | `app/styleguide.html`, `app/design-system/MASTER.md` |
+| App index | `https://jivexperimenters.github.io/group-business/app/` | `app/src/pages/home.tsx` |
+| Version A | `https://jivexperimenters.github.io/group-business/app/a.html` | `app/src/pages/a.tsx` |
+| Version B | `https://jivexperimenters.github.io/group-business/app/b.html` | `app/src/pages/b.tsx`, `app/src/components/version-b/` |
+| Shop Requests | `https://jivexperimenters.github.io/group-business/app/shop.html` | `app/src/pages/shop.tsx` |
+| Style guide | `https://jivexperimenters.github.io/group-business/app/styleguide.html` | `app/src/pages/styleguide.tsx`, `app/src/index.css`, `app/design-system/MASTER.md` |
 | Hero previews | `https://jivexperimenters.github.io/group-business/explorations/hero-modernist.html` and `hero-postmodern.html` | `public/explorations/` |
 
 Each app page ends with a small footer link to this record and the issues.
 
-The app is built from Vite, React, TypeScript, Tailwind and shadcn-style shared components in `app/`. The Pages workflow builds the app and the VitePress docs, then combines them while preserving the `/group-business/app/*.html` addresses. The quote and storage modules and their tests live in `app/src/lib/`; run `npm test` for the Node test runner. See [`AGENTS.md`](https://github.com/JivExperimenters/group-business/blob/main/AGENTS.md) for setup and contribution guidance. This implementation direction is proposed in [D13, issue #35](https://github.com/JivExperimenters/group-business/issues/35); teammate review and live checks remain pending.
+The app is its own Vite project in `app/` (React, TypeScript, Tailwind, shadcn/ui; D13). `npm run docs:build` (run by `deploy.yml`) builds the app, builds the docs site, and copies the app into the published site at `/group-business/app/`, so both still deploy together. Until 2026-12-06 the app was plain HTML, CSS and JavaScript in `public/app/`; that version is in commit `63774a2`. The rules in `quote.js` and the saving in `storage.js` stay plain JavaScript with small tests run by Node's built-in test runner (`npm test`, which runs `node --test`). [`AGENTS.md`](https://github.com/JivExperimenters/group-business/blob/main/AGENTS.md) tells any coding assistant how to work in the repo.
 
-**Pages build (task T0, [#20](https://github.com/JivExperimenters/group-business/issues/20)):** the repository uses one Pages workflow, `deploy.yml`. The current branch builds the Vite + React app first, builds the VitePress site, and combines the output while preserving the `/group-business/app/*.html` links. The deployment history above records why the Jekyll workflow was removed.
+**Fix first (task T0, [#20](https://github.com/JivExperimenters/group-business/issues/20)):** main has two GitHub Pages workflows that both deploy on every push. On the last deploys the Jekyll one won; on 2026-12-03 and 2026-12-05 the live site was Jekyll's plain render (`generator: Jekyll v3.10.0`), not the VitePress site. Jekyll would also skip the app build, so the app pages would not appear at all. We keep one workflow before the links above go live. On 2026-12-06 both workflows ran after #36 was merged (18:42), and the live `app/a.html` served the unbuilt page (its script points at `/src/main.tsx`), so the app pages showed nothing. **Fixed in #38:** Minh deleted the Jekyll workflow, so only `deploy.yml` publishes.
 
 ## Three Planned Checks
 
@@ -220,7 +220,9 @@ Claude reviewed the research and both plans one decision at a time. **We read an
 | D9 | Per-size counts, raised twice in the explain-back (#14) | Keep under "Later": sizes don't change the demo price, and they add fields to both versions three days before the deadline. | Approved, 2026-12-05 | Pending |
 | D10 | Who builds `quote.js` | Version B depends on it. Either Minh builds it, or it stays Jivitesh's task (T3) with Minh's tests as the spec. | Chose: stays Jivitesh's, with Minh's tests, 2026-12-05 | Pending |
 | D11 | Hero headline | Shorten Minh's draft "Price your club's shirts before you ask for the money." to "Price the shirts, then ask for the money." | Asked for a shorter version of his draft, 2026-12-05 | Pending |
-| D12 | Visual direction for both versions | Modernist grid (the research choice), provisional until both hero previews (T1) are compared. | Approved, 2026-12-05 | Pending |
+| D12 | Visual direction for both versions | Modernist grid (the research choice), provisional until both hero previews (T1) are compared. | Approved, 2026-12-05. **Replaced by D13 on 2026-12-06.** | Pending |
+| D13 | App stack and look | Rebuild the app in Vite, React, TypeScript, Tailwind and shadcn/ui, in `app/`. Look: "warm campus" (off-white, rounded, one green accent, light only), with the hero showing a real sample estimate beside the headline. Hero copy unchanged (D11). The plain-HTML first build looked unfinished, and a common stack is easier for both of us and our coding assistants to work in. `quote.js`, `storage.js` and their tests move to `app/src/lib/` unchanged. Tracked in [#35](https://github.com/JivExperimenters/group-business/issues/35). | Chose, 2026-12-06 | Merged his own React version in #36. We keep his `quote.js` and Minh's interface (D14). |
+| D14 | Who builds what | Minh builds all of the app's interface (A, B, Shop, home, style guide). Jivitesh builds the logic (`quote.js`, done in #36), fixes the Pages workflow (T0) and runs the checks and the peer test. A and Shop move to Minh. Tracked in [#37](https://github.com/JivExperimenters/group-business/issues/37). | Agreed, 2026-12-06 | Agreed, 2026-12-06 |
 
 ## Who Builds and Who Reviews
 
@@ -228,22 +230,22 @@ Each person designs, builds and tests, and nobody reviews their own task. Every 
 
 | Task | Issue | Stories | Owner | Reviewer | Effort | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
-| T0 Keep one Pages workflow | [#20](https://github.com/JivExperimenters/group-business/issues/20) | | Jivitesh | Minh | 1 | One workflow runs on main; the live site shows the VitePress nav. |
+| T0 Keep one Pages workflow | [#20](https://github.com/JivExperimenters/group-business/issues/20) | | Jivitesh (done by Minh in #38) | Jivitesh | 1 | One workflow runs on main; the live site shows the VitePress nav. |
 | T1 Two hero previews, identical copy; team picks one | [#21](https://github.com/JivExperimenters/group-business/issues/21) | Brand | Minh | Jivitesh | 2 | Both previews viewed at desktop and phone width; choice and reason recorded. |
-| T2 Wordmark, CSS variables, live style guide | [#22](https://github.com/JivExperimenters/group-business/issues/22) | Brand | Minh | Jivitesh | 2 | The style guide uses the same CSS file as A and B. |
+| T2 Wordmark, CSS variables, live style guide | [#22](https://github.com/JivExperimenters/group-business/issues/22) | Brand | Minh | Jivitesh | 2 | The style guide uses the same CSS file as A and B (`app/src/index.css` since D13). |
 | T3 `quote.js` price rules | [#23](https://github.com/JivExperimenters/group-business/issues/23) | S1, S2, S5 | Jivitesh (tests by Minh) | Minh | 3 | `npm test` green: $290.00, $355.00, $333.50, days 13 and 14, quantities 5, 12, 12.5, 300, 400; reviewer recomputes one receipt by hand. |
-| T4 `storage.js`, `ui.js`: receipt, print CSS, My Requests with Find by Reference | [#24](https://github.com/JivExperimenters/group-business/issues/24) | S3 | Minh | Jivitesh | 3 | S3 passes, including reload and the storage-blocked message. |
-| T5 Version A page and its two-column layout | [#25](https://github.com/JivExperimenters/group-business/issues/25) | S1, S2, S5 | Jivitesh | Minh | 3 | S1, S2, S5 pass in A. |
+| T4 `storage.js` and the shared components (was `ui.js` before D13): receipt, print CSS, My Requests with Find by Reference | [#24](https://github.com/JivExperimenters/group-business/issues/24) | S3 | Minh | Jivitesh | 3 | S3 passes, including reload and the storage-blocked message. |
+| T5 Version A page and its two-column layout | [#25](https://github.com/JivExperimenters/group-business/issues/25) | S1, S2, S5 | Minh (moved by D14) | Jivitesh | 3 | S1, S2, S5 pass in A. |
 | T6 Version B page, three steps with focus moves | [#26](https://github.com/JivExperimenters/group-business/issues/26) | S1, S2, S5 | Minh | Jivitesh | 3 | S1, S2, S5 pass in B. |
-| T7 Shop Requests page and Clear Demo Data | [#27](https://github.com/JivExperimenters/group-business/issues/27) | S4 | Jivitesh | Minh | 2 | S4 passes. |
+| T7 Shop Requests page and Clear Demo Data | [#27](https://github.com/JivExperimenters/group-business/issues/27) | S4 | Minh (moved by D14) | Jivitesh | 2 | S4 passes. |
 | T8 Keyboard and phone checks on B | [#28](https://github.com/JivExperimenters/group-business/issues/28) | All | Jivitesh (tester) | Minh (fixes) | 1 | Both checks recorded with what happened. |
-| T9 Keyboard and phone checks on A | [#29](https://github.com/JivExperimenters/group-business/issues/29) | All | Minh (tester) | Jivitesh (fixes) | 1 | Both checks recorded with what happened. |
+| T9 Keyboard and phone checks on A | [#29](https://github.com/JivExperimenters/group-business/issues/29) | All | Jivitesh (tester, moved by D14) | Minh (fixes) | 1 | Both checks recorded with what happened. |
 | T10 Real peer explains the task back (Plan) | [#14](https://github.com/JivExperimenters/group-business/issues/14) | | Minh | Jivitesh | 1 | Done 2026-12-03; recorded below. |
 | T11 Uncoached peer test of A and B, timed | [#30](https://github.com/JivExperimenters/group-business/issues/30) | S3 | Jivitesh | Minh | 1 | Measurement table filled in. |
 | T12 Build A/B record and launch choice | [#31](https://github.com/JivExperimenters/group-business/issues/31) | All | Minh (drafts), both decide | Jivitesh | 2 | Build page live with both links, checks, peer test and choice. |
 | Setup: `npm test`, `AGENTS.md`, page scaffolds | [#32](https://github.com/JivExperimenters/group-business/issues/32) | | Minh | Jivitesh | 1 | A fresh clone runs `npm ci && npm test`; the docs build still passes. |
 
-Totals: Jivitesh 12, Minh 16. Minh writes the T3 tests and the shared code that A and Shop reuse, so Jivitesh's pages are mostly layout and wiring. If a task runs long, we move one review or check across and note it here.
+Totals: Jivitesh 12, Minh 16 before D14. After it, Jivitesh 8, Minh 20: T5 and T7 move to Minh, and the T9 test moves to Jivitesh. If a task runs long, we move one review or check across and note it here.
 
 ### Team and Contributions to This Plan
 
