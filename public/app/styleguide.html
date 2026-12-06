@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Guide | ClubThread Quotes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .board h2 { padding-top: var(--s3); border-top: 1px solid var(--ink); }
+    .board .demo-sample { max-width: 40rem; }
+    .board .logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); }
+    .board .logo-tile { padding: var(--s3); border: 1px solid var(--rule); background: var(--paper); }
+    .board .logo-tile.on-grid {
+      background-color: var(--grid);
+    }
+    .board .logo-tile img { display: block; max-width: 100%; height: auto; }
+    .board .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+    .board .swatch { border: 1px solid var(--ink); }
+    .board .swatch-chip { height: 64px; border-bottom: 1px solid var(--ink); }
+    .board .swatch-text { margin: 0; padding: var(--s2); font-size: 0.875rem; }
+    .board .swatch-text strong, .board .swatch-text code { display: block; }
+    .board .swatch-text .role { color: var(--ink-soft); }
+    .board .specimen { margin: 0 0 var(--s3); }
+    .board .row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+    .board .caption { color: var(--ink-soft); font-size: 0.875rem; }
+    .board .specimen-label { margin: var(--s4) 0 var(--s2); font-size: 0.875rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to Content</a>
+  <header class="site-header">
+    <a class="brand" href="./"><img src="logo.svg" alt="ClubThread Quotes" width="200" height="32"></a>
+    <p class="demo-flag">Class demo: prices are made up</p>
+  </header>
+  <main id="main" class="board">
+    <h1>Style Guide</h1>
+    <p class="lede">Every swatch, type size and component below is drawn by the same <code>style.css</code> the app pages use. Change a token there and this page changes with it.</p>
+
+    <section aria-labelledby="sg-logo">
+      <h2 id="sg-logo">Logo</h2>
+      <p class="caption">One color, #111111. The mark is a 3 by 3 grid with seven filled cells tracing a C, a nod to the grid behind the estimate.</p>
+      <div class="logo-row">
+        <div class="logo-tile">
+          <p class="specimen-label">Nav Size, 32px Tall, on Paper</p>
+          <img src="logo.svg" alt="ClubThread Quotes" width="200" height="32">
+        </div>
+        <div class="logo-tile">
+          <p class="specimen-label">64px Tall, on Paper</p>
+          <img src="logo.svg" alt="ClubThread Quotes" width="400" height="64">
+        </div>
+        <div class="logo-tile on-grid">
+          <p class="specimen-label">Nav Size, on the Grid Tone</p>
+          <img src="logo.svg" alt="ClubThread Quotes" width="200" height="32">
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-color">
+      <h2 id="sg-color">Color</h2>
+      <p class="caption">Each chip uses the real token. The value under it is read from the stylesheet when the page loads.</p>
+      <ul class="swatches">
+        <li class="swatch"><div class="swatch-chip" style="background: var(--paper)"></div><p class="swatch-text"><strong>Paper</strong><code data-token="--paper"></code><span class="role">Page background</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--ink)"></div><p class="swatch-text"><strong>Ink</strong><code data-token="--ink"></code><span class="role">Text, borders, outlined buttons</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--ink-soft)"></div><p class="swatch-text"><strong>Ink Soft</strong><code data-token="--ink-soft"></code><span class="role">Hints, secondary text</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--rule)"></div><p class="swatch-text"><strong>Rule</strong><code data-token="--rule"></code><span class="role">Row dividers</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--grid)"></div><p class="swatch-text"><strong>Grid</strong><code data-token="--grid"></code><span class="role">Grid lines behind hero, estimate and receipt</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--accent)"></div><p class="swatch-text"><strong>Accent</strong><code data-token="--accent"></code><span class="role">Primary button, link hover</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--ok-bg)"></div><p class="swatch-text"><strong>OK Background</strong><code data-token="--ok-bg"></code><span class="role">Standard badge</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--ok-ink)"></div><p class="swatch-text"><strong>OK Ink</strong><code data-token="--ok-ink"></code><span class="role">Standard badge text</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--warn-bg)"></div><p class="swatch-text"><strong>Warn Background</strong><code data-token="--warn-bg"></code><span class="role">Rush badge</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--warn-ink)"></div><p class="swatch-text"><strong>Warn Ink</strong><code data-token="--warn-ink"></code><span class="role">Rush badge text</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--bad-bg)"></div><p class="swatch-text"><strong>Bad Background</strong><code data-token="--bad-bg"></code><span class="role">Too Soon badge, error summary</span></p></li>
+        <li class="swatch"><div class="swatch-chip" style="background: var(--bad-ink)"></div><p class="swatch-text"><strong>Bad Ink</strong><code data-token="--bad-ink"></code><span class="role">Error text and field border</span></p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sg-type">
+      <h2 id="sg-type">Type</h2>
+      <p class="caption">Helvetica Neue, then Helvetica, then Arial. System fonts only, nothing downloaded.</p>
+      <p class="specimen-label">Hero, Bold 700, Fluid 36 to 60px</p>
+      <p class="specimen" style="font-size: clamp(2.25rem, 4vw + 1rem, 3.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em;">Price the shirts, then ask for the money.</p>
+      <p class="specimen-label">Heading 2, 24px</p>
+      <h2 style="border: 0; padding: 0;">Itemized Demo Estimate</h2>
+      <p class="specimen-label">Body, 16px</p>
+      <p class="specimen">Each screen is set up once, so this fee is the same for 12 shirts or 300.</p>
+      <p class="specimen-label">Small, 14px</p>
+      <p class="specimen small">The shirt itself, priced per shirt.</p>
+      <p class="specimen-label">Amount, Tabular Numbers, Right Aligned</p>
+      <p class="specimen amount" style="max-width: 12rem;">$160.00<br>$100.00<br>$30.00<br>$290.00</p>
+    </section>
+
+    <section aria-labelledby="sg-buttons">
+      <h2 id="sg-buttons">Buttons</h2>
+      <div class="row">
+        <button type="button" class="button">Secondary</button>
+        <button type="button" class="button button-primary">Primary</button>
+        <button type="button" class="button" disabled>Disabled</button>
+      </div>
+      <p class="caption">One primary button per view. Minimum height 44px.</p>
+    </section>
+
+    <section aria-labelledby="sg-fields">
+      <h2 id="sg-fields">Fields</h2>
+      <form novalidate onsubmit="return false">
+        <div class="field">
+          <label for="sg-plain">Plain Field</label>
+          <input id="sg-plain" name="sg-plain" type="text">
+        </div>
+        <div class="field">
+          <label for="sg-hint">Field with a Hint</label>
+          <p class="hint" id="sg-hint-text">A made-up name is fine for this demo.</p>
+          <input id="sg-hint" name="sg-hint" type="text" aria-describedby="sg-hint-text">
+        </div>
+        <div class="field">
+          <label for="sg-error">Field with an Error</label>
+          <p class="hint" id="sg-error-hint">12 to 300 shirts.</p>
+          <input id="sg-error" name="sg-error" type="number" value="4" aria-invalid="true" aria-describedby="sg-error-hint sg-error-msg">
+          <p class="field-error" id="sg-error-msg">Quantity: enter a whole number from 12 to 300.</p>
+        </div>
+      </form>
+      <p class="specimen-label">Error Summary</p>
+      <div class="error-summary" role="group" aria-label="Sample error summary"><p>Quantity: enter a whole number from 12 to 300.</p></div>
+    </section>
+
+    <section aria-labelledby="sg-badges">
+      <h2 id="sg-badges">Badges</h2>
+      <div class="row">
+        <span class="badge badge-standard">Standard</span>
+        <span class="badge badge-rush">Rush</span>
+        <span class="badge badge-too-soon">Too Soon</span>
+      </div>
+      <p class="caption">Badges use the semantic pairs, never the accent.</p>
+    </section>
+
+    <section aria-labelledby="sg-estimate">
+      <h2 id="sg-estimate">Estimate Component</h2>
+      <p class="caption">Sample: 40 Standard tees, 2 front colors, no back print, event 30 days away.</p>
+      <div class="estimate demo-sample">
+        <p class="demo-label">Demo Estimate</p>
+        <table class="lines">
+          <caption class="visually-hidden">Itemized demo estimate</caption>
+          <tbody>
+            <tr><th scope="row"><span class="line-label">Blank: 40 × Standard tee</span> <span class="line-why">The shirt itself, priced per shirt.</span></th><td class="amount">$160.00</td></tr>
+            <tr><th scope="row"><span class="line-label">Front print: 2 colors × 40</span> <span class="line-why">Ink for each front color, on every shirt.</span></th><td class="amount">$100.00</td></tr>
+            <tr><th scope="row"><span class="line-label">Screen setup: 2 screens</span> <span class="line-why">Each screen is set up once, so this fee is the same for 12 shirts or 300.</span></th><td class="amount">$30.00</td></tr>
+            <tr><th scope="row"><span class="line-label">Standard timing</span> <span class="line-why">Your event is 14 or more days away, so there is no rush charge.</span></th><td class="amount">$0.00</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="line-total"><th scope="row">Total</th><td class="amount">$290.00</td></tr>
+            <tr class="line-per"><th scope="row">Per shirt</th><td class="amount">$7.25</td></tr>
+          </tfoot>
+        </table>
+        <p class="no-hidden-fees">No hidden fees: every cost is a line above.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-receipt">
+      <h2 id="sg-receipt">Receipt Component</h2>
+      <p class="caption">Sample reference only. Nothing here is saved.</p>
+      <div class="receipt demo-sample">
+        <h3 tabindex="-1">Request Saved</h3>
+        <p class="reference">Reference <strong>CTQ-SAMPLE01</strong></p>
+        <dl class="facts">
+          <dt>Club</dt><dd>Robotics Club</dd>
+          <dt>Shirts</dt><dd>40 Standard tee, 2 front colors, no back print</dd>
+          <dt>Event Date</dt><dd>Jan 2, 2027 <span class="badge badge-standard">Standard</span></dd>
+          <dt>Saved</dt><dd>Dec 5, 2026, 3:04 PM</dd>
+          <dt>Status</dt><dd>Pending</dd>
+        </dl>
+        <table class="lines">
+          <caption class="visually-hidden">Itemized demo estimate</caption>
+          <tbody>
+            <tr><th scope="row"><span class="line-label">Blank: 40 × Standard tee</span> <span class="line-why">The shirt itself, priced per shirt.</span></th><td class="amount">$160.00</td></tr>
+            <tr><th scope="row"><span class="line-label">Front print: 2 colors × 40</span> <span class="line-why">Ink for each front color, on every shirt.</span></th><td class="amount">$100.00</td></tr>
+            <tr><th scope="row"><span class="line-label">Screen setup: 2 screens</span> <span class="line-why">Each screen is set up once, so this fee is the same for 12 shirts or 300.</span></th><td class="amount">$30.00</td></tr>
+            <tr><th scope="row"><span class="line-label">Standard timing</span> <span class="line-why">Your event is 14 or more days away, so there is no rush charge.</span></th><td class="amount">$0.00</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="line-total"><th scope="row">Total</th><td class="amount">$290.00</td></tr>
+            <tr class="line-per"><th scope="row">Per shirt</th><td class="amount">$7.25</td></tr>
+          </tfoot>
+        </table>
+        <p class="demo-note">Demo estimate, not an invoice. Prices are made up for a class project.</p>
+        <p class="next-step">Print this for your funding request, and keep the reference to find it again.</p>
+        <button type="button" class="button button-primary no-print" data-print>Print for Your Funding Request</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="sg-requests">
+      <h2 id="sg-requests">My Requests Row</h2>
+      <ul class="requests">
+        <li class="request">
+          <span class="request-ref">CTQ-SAMPLE01</span>
+          <span class="request-club">Robotics Club</span>
+          <span class="request-detail">40 shirts · Event Jan 2, 2027</span>
+          <span class="badge badge-standard">Standard</span>
+          <span class="amount">$290.00</span>
+          <span class="request-status">Pending</span>
+          <span class="request-version">Version B</span>
+        </li>
+      </ul>
+      <p class="specimen-label">Steps, Used by Version B</p>
+      <p class="step-count">Step 1 of 3</p>
+      <div class="step-actions">
+        <button type="button" class="button">Back</button>
+        <button type="button" class="button button-primary">Next</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>ClubThread Quotes is an IS117 class project by Jivitesh Duddu and Minh Nguyen. Nothing is printed, charged or sent anywhere.</p>
+    <p><a href="../">Project Record</a> · <a href="https://github.com/JivExperimenters/group-business/issues">Issues</a></p>
+  </footer>
+  <script>
+    // Print each token's live value under its swatch.
+    var root = getComputedStyle(document.documentElement);
+    document.querySelectorAll("[data-token]").forEach(function (el) {
+      el.textContent = el.dataset.token + ": " + root.getPropertyValue(el.dataset.token).trim();
+    });
+  </script>
+</body>
+</html>
