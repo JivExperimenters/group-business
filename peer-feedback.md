@@ -9,6 +9,14 @@
 
 ## 2. Cross-Review Workflow (`Peer Issue → Decision → Linked Commit → Verification → Retry`)
 
+This guide is part of the contribution record in [#16](https://github.com/JivExperimenters/group-business/issues/16) and the issue-to-file backlinks tracked by [#18](https://github.com/JivExperimenters/group-business/issues/18). The shared issue-first process is tracked in [#17](https://github.com/JivExperimenters/group-business/issues/17).
+
+| Issue | Files covered |
+| --- | --- |
+| [#16: Contribution history](https://github.com/JivExperimenters/group-business/issues/16) | `README.md`, `peer-feedback.md`, `docs/index.md` |
+| [#17: Team workflow](https://github.com/JivExperimenters/group-business/issues/17) | `README.md`, `peer-feedback.md` |
+| [#18: Documentation backlinks](https://github.com/JivExperimenters/group-business/issues/18) | `README.md`, `peer-feedback.md`, `docs/index.md` |
+
 1. Each teammate opens **1–2 constructive GitHub Issues** on [JivExperimenters/group-business/issues](https://github.com/JivExperimenters/group-business/issues) asking the partner to trace a specific source finding (`Custom Ink`, `Bonfire`, or `Printful`) into a proposed feature or check.
 2. The assignee responds with **Implement / Investigate / Defer / Decline** and reasoning.
 3. Accepted changes reference the issue number in the commit (e.g., `Add 14-day rush feasibility warning (#1)`), state how it was verified, and wait for the partner to retry before closing.

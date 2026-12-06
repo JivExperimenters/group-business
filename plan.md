@@ -77,7 +77,7 @@ Where the rules come from: Custom Ink's quote form asks quantity, front colors a
 
 No quantity tiers: the setup fee already lowers the per-shirt price as the order grows (12 shirts with 2 front colors: $9.00 each; 100 shirts: $6.80 each). A print-price tier at 48 could make 48 shirts cost less in total than 47 (for example, $1.25 dropping to $0.90 per color: $335.50 for 47, $308.40 for 48), which reads like a bug in a demo.
 
-The rules live in one file, `public/app/quote.js`, and `public/app/quote.test.js` pins every number on this page ([T3, #23](https://github.com/JivExperimenters/group-business/issues/23)).
+The rules live in `app/src/lib/quote.js`, and `app/src/lib/quote.test.js` pins every number on this page ([T3, #23](https://github.com/JivExperimenters/group-business/issues/23)).
 
 ## Two Ways to Do the Same Task
 
@@ -168,18 +168,18 @@ All checks are **planned, not run**, until the Build record says otherwise. Each
 
 | Page | Planned link | File |
 | --- | --- | --- |
-| App index | `https://jivexperimenters.github.io/group-business/app/` | `public/app/index.html` |
-| Version A | `https://jivexperimenters.github.io/group-business/app/a.html` | `public/app/a.html`, `a.js`, `a.css` |
-| Version B | `https://jivexperimenters.github.io/group-business/app/b.html` | `public/app/b.html`, `b.js` |
-| Shop Requests | `https://jivexperimenters.github.io/group-business/app/shop.html` | `public/app/shop.html`, `shop.js` |
-| Style guide | `https://jivexperimenters.github.io/group-business/app/styleguide.html` | `public/app/styleguide.html`, `style.css`, `logo.svg` |
+| App index | `https://jivexperimenters.github.io/group-business/app/` | `app/index.html`, `app/src/App.tsx` |
+| Version A | `https://jivexperimenters.github.io/group-business/app/a.html` | `app/a.html`, `app/src/App.tsx` |
+| Version B | `https://jivexperimenters.github.io/group-business/app/b.html` | `app/b.html`, `app/src/App.tsx` |
+| Shop Requests | `https://jivexperimenters.github.io/group-business/app/shop.html` | `app/shop.html`, `app/src/pages/ShopPage.tsx` |
+| Style guide | `https://jivexperimenters.github.io/group-business/app/styleguide.html` | `app/styleguide.html`, `app/design-system/MASTER.md` |
 | Hero previews | `https://jivexperimenters.github.io/group-business/explorations/hero-modernist.html` and `hero-postmodern.html` | `public/explorations/` |
 
 Each app page ends with a small footer link to this record and the issues.
 
-The app pages are plain HTML, CSS and JavaScript in `public/app/`. VitePress copies `public/` into the published site as it is, so the docs site and the prototype deploy together with no new dependency. The rules in `quote.js` and the saving in `storage.js` get small tests run with Node's built-in test runner (`npm test`, which runs `node --test`), also no new dependency. [`AGENTS.md`](https://github.com/JivExperimenters/group-business/blob/main/AGENTS.md) tells any coding assistant how to work in the repo.
+The app is built from Vite, React, TypeScript, Tailwind and shadcn-style shared components in `app/`. The Pages workflow builds the app and the VitePress docs, then combines them while preserving the `/group-business/app/*.html` addresses. The quote and storage modules and their tests live in `app/src/lib/`; run `npm test` for the Node test runner. See [`AGENTS.md`](https://github.com/JivExperimenters/group-business/blob/main/AGENTS.md) for setup and contribution guidance. This implementation direction is proposed in [D13, issue #35](https://github.com/JivExperimenters/group-business/issues/35); teammate review and live checks remain pending.
 
-**Fix first (task T0, [#20](https://github.com/JivExperimenters/group-business/issues/20)):** main has two GitHub Pages workflows that both deploy on every push. On the last deploys the Jekyll one won; on 2026-12-03 and 2026-12-05 the live site was Jekyll's plain render (`generator: Jekyll v3.10.0`), not the VitePress site. Jekyll would also publish `public/app/a.html` at a different address than VitePress. We keep one workflow before the links above go live.
+**Pages build (task T0, [#20](https://github.com/JivExperimenters/group-business/issues/20)):** the repository uses one Pages workflow, `deploy.yml`. The current branch builds the Vite + React app first, builds the VitePress site, and combines the output while preserving the `/group-business/app/*.html` links. The deployment history above records why the Jekyll workflow was removed.
 
 ## Three Planned Checks
 

@@ -6,3 +6,5 @@ Thumbs.db
 node_modules/
 .vitepress/cache/
 .vitepress/dist/
+app/dist/
+*.tsbuildinfo

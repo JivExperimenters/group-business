@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev .",
-    "docs:build": "vitepress build .",
+    "docs:build": "node scripts/build-docs.mjs",
+    "docs:build:site": "vitepress build .",
     "docs:preview": "vitepress preview .",
-    "test": "node --test \"public/app/*.test.js\""
+    "test": "npm --prefix app test"
   },
   "devDependencies": {
     "vitepress": "^1.6.3"
