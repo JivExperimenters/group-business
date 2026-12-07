@@ -19,10 +19,12 @@ function message(timing: Timing, daysAway: number | null) {
  * The answer to "can the shirts arrive in time?". The aria-live wrapper is always in the page,
  * so a screen reader announces each new answer.
  */
-export function TimingNote({ timing, daysAway }: { timing: Timing | null; daysAway: number | null }) {
+export function TimingNote({ timing, daysAway, early = false }: { timing: Timing | null; daysAway: number | null; early?: boolean }) {
+  // Step 1 of B only speaks up when the date is too soon; a date that works needs no note.
+  const quiet = early && (timing === "standard" || timing === "rush")
   return (
     <div aria-live="polite">
-      {timing && (
+      {timing && !quiet && (
         <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl p-4", ROW_COLORS[timing])}>
           {/* White badge so it stands out on the row of the same color. */}
           <TimingBadge timing={timing} className="bg-card" />

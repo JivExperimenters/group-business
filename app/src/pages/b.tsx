@@ -27,7 +27,7 @@ type Step = 1 | 2 | 3
 
 const STEP_FIELDS: Record<Step, FieldName[]> = {
   1: ["eventDate"],
-  2: ["club", "blank", "quantity", "frontColors", "backColors"],
+  2: ["blank", "quantity", "frontColors", "backColors", "club"],
   3: [],
 }
 const STEP_HEADINGS: Record<Step, string> = {
@@ -72,6 +72,9 @@ function VersionB() {
           return Number.isFinite(days) ? { days, timing: timingFor(days) } : null
         })
       : null
+  // A too-soon date already gets the red Too Soon note, so the field doesn't repeat it in words.
+  const tooSoon = timingResult?.ok && timingResult.value?.timing === "too-soon"
+  const stepErrors = errors.filter((error) => STEP_FIELDS[step].includes(error.field))
   // Step 3: the live estimate.
   const estimateResult = step === 3 && !record ? runRules(() => estimate(toInput(values), new Date())) : null
   const liveEstimate = estimateResult?.ok ? estimateResult.value : null
@@ -100,6 +103,7 @@ function VersionB() {
     // If quote.js throws, show why and still move on.
     setRulesProblem(result.ok ? null : result.problem)
     const stepErrors = result.ok ? result.value.filter((error) => STEP_FIELDS[step].includes(error.field)) : []
+    stepErrors.sort((a, b) => STEP_FIELDS[step].indexOf(a.field) - STEP_FIELDS[step].indexOf(b.field))
     if (stepErrors.length > 0) {
       setErrors(stepErrors)
       pendingFocus.current = stepErrors[0].field
@@ -117,6 +121,8 @@ function VersionB() {
       setRulesProblem(validation.problem)
       return
     }
+    const fieldOrder = [...STEP_FIELDS[1], ...STEP_FIELDS[2]]
+    validation.value.sort((a, b) => fieldOrder.indexOf(a.field) - fieldOrder.indexOf(b.field))
     if (validation.value.length > 0) {
       const first = validation.value[0].field
       setErrors(validation.value)
@@ -202,7 +208,7 @@ function VersionB() {
                 <CardHeader className="flex flex-col gap-4">
                   <Stepper current={step} />
                   <div className="flex flex-col gap-1">
-                    <p aria-live="polite" className="text-sm text-muted-foreground">
+                    <p aria-live="polite" className="sr-only">
                       Step {step} of 3
                     </p>
                     <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold tracking-tight outline-none">
@@ -216,21 +222,23 @@ function VersionB() {
                   key={step}
                   className="flex animate-in flex-col gap-6 duration-200 fade-in-0 slide-in-from-bottom-1 motion-reduce:animate-none"
                 >
-                  <ErrorSummary errors={errors.filter((error) => STEP_FIELDS[step].includes(error.field))} />
+                  {/* One error is already shown at its field; the list only helps when there are several. */}
+                  {stepErrors.length > 1 && <ErrorSummary errors={stepErrors} />}
                   {problem && <ProblemNote>{problem}</ProblemNote>}
                   {saveProblem && <ProblemNote>{saveProblem}</ProblemNote>}
 
                   {step === 1 && (
                     <>
-                      <QuoteFields fields={STEP_FIELDS[1]} values={values} errors={fieldErrors} onChange={change} />
+                      <QuoteFields fields={STEP_FIELDS[1]} values={values} errors={fieldErrors} onChange={change} hiddenLabels={["eventDate"]} quietErrors={tooSoon ? ["eventDate"] : []} />
                       <TimingNote
+                        early
                         timing={timingResult?.ok ? timingResult.value?.timing ?? null : null}
                         daysAway={timingResult?.ok ? timingResult.value?.days ?? null : null}
                       />
                     </>
                   )}
                   {step === 2 && (
-                    <QuoteFields fields={STEP_FIELDS[2]} values={values} errors={fieldErrors} onChange={change} />
+                    <QuoteFields fields={STEP_FIELDS[2]} values={values} errors={fieldErrors} onChange={change} hiddenLabels={["club"]} />
                   )}
                   {step === 3 && (
                     <>
