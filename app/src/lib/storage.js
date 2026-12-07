@@ -72,3 +72,14 @@ export function saveRequest(fields, storage = localStorage) {
 export function clearRequests(storage = localStorage) {
   storage.removeItem(STORAGE_KEY);
 }
+
+/**
+ * Remove the one request with this reference. Unknown references change nothing.
+ * Read and write errors go to the caller, like saveRequest.
+ * @param {string} reference The request's "CTQ-" reference.
+ * @param {Storage} [storage] Where to delete from. Defaults to localStorage.
+ */
+export function deleteRequest(reference, storage = localStorage) {
+  const requests = readRequests(storage).filter((request) => request.reference !== reference);
+  storage.setItem(STORAGE_KEY, JSON.stringify(requests));
+}

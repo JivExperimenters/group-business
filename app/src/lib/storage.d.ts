@@ -11,3 +11,6 @@ export function saveRequest(fields: RequestFields, storage?: Storage): SavedRequ
 
 /** Removes only this app's saved requests. */
 export function clearRequests(storage?: Storage): void
+
+/** Removes the one request with this reference; unknown references change nothing. Throws if storage can't be read or written. */
+export function deleteRequest(reference: string, storage?: Storage): void

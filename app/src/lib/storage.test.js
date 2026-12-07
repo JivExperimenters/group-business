@@ -5,6 +5,7 @@ import {
   readRequests,
   saveRequest,
   clearRequests,
+  deleteRequest,
 } from "./storage.js";
 
 const CANT_READ = "Saved requests in this browser can't be read.";
@@ -110,6 +111,22 @@ test("clearing removes our key and leaves other keys alone", () => {
   assert.deepEqual(readRequests(storage), []);
   assert.equal(storage.getItem(STORAGE_KEY), null);
   assert.equal(storage.getItem("something-else"), "keep me");
+});
+
+test("deleting a request removes only that one and keeps the order", () => {
+  const storage = fakeStorage();
+  const first = saveRequest(request({ club: "First" }), storage);
+  const middle = saveRequest(request({ club: "Middle" }), storage);
+  const last = saveRequest(request({ club: "Last" }), storage);
+  deleteRequest(middle.reference, storage);
+  assert.deepEqual(readRequests(storage), [last, first]);
+});
+
+test("deleting a reference that is not saved changes nothing", () => {
+  const storage = fakeStorage();
+  const kept = saveRequest(request({ club: "Kept" }), storage);
+  deleteRequest("CTQ-00000000", storage);
+  assert.deepEqual(readRequests(storage), [kept]);
 });
 
 test("a full storage makes saving throw and keeps the old list", () => {
