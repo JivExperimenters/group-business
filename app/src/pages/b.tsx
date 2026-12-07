@@ -69,7 +69,7 @@ function VersionB() {
     step === 1 && values.eventDate
       ? runRules(() => {
           const days = daysUntil(values.eventDate, new Date())
-          return { days, timing: timingFor(days) }
+          return Number.isFinite(days) ? { days, timing: timingFor(days) } : null
         })
       : null
   // Step 3: the live estimate.
@@ -216,7 +216,7 @@ function VersionB() {
                   key={step}
                   className="flex animate-in flex-col gap-6 duration-200 fade-in-0 slide-in-from-bottom-1 motion-reduce:animate-none"
                 >
-                  <ErrorSummary errors={errors} />
+                  <ErrorSummary errors={errors.filter((error) => STEP_FIELDS[step].includes(error.field))} />
                   {problem && <ProblemNote>{problem}</ProblemNote>}
                   {saveProblem && <ProblemNote>{saveProblem}</ProblemNote>}
 
@@ -224,8 +224,8 @@ function VersionB() {
                     <>
                       <QuoteFields fields={STEP_FIELDS[1]} values={values} errors={fieldErrors} onChange={change} />
                       <TimingNote
-                        timing={timingResult?.ok ? timingResult.value.timing : null}
-                        daysAway={timingResult?.ok ? timingResult.value.days : null}
+                        timing={timingResult?.ok ? timingResult.value?.timing ?? null : null}
+                        daysAway={timingResult?.ok ? timingResult.value?.days ?? null : null}
                       />
                     </>
                   )}
