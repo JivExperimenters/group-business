@@ -67,9 +67,7 @@ visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 
 ## Uncoached Peer Test
 
-Not run yet ([#30](https://github.com/JivExperimenters/group-business/issues/30)). A student outside the team tries A
-and B with no help, using the task above. We record what they did, where they stopped, and which version they finished
-faster.
+Jivitesh: I like Version B because it feels more realistic as a shopping site by taking you through multiple tabs, whereas Version A feels like a bit too much on one page.
 
 ## Launch Choice
 
