@@ -4,11 +4,12 @@
 **Repository:** [JivExperimenters/group-business](https://github.com/JivExperimenters/group-business) ·
 **Plan:** [Two Ways to Get an Estimate](./plan.md) · **Tracking issue:** [#31](https://github.com/JivExperimenters/group-business/issues/31)
 
-**Status, December 6, 2026:** the app is a Vite, React, TypeScript, Tailwind and shadcn/ui project (D13,
+**Status, December 7, 2026:** the app is a Vite, React, TypeScript, Tailwind and shadcn/ui project (D13,
 [#35](https://github.com/JivExperimenters/group-business/issues/35)). Version A, Version B, Shop Requests and the style
 guide are built on Jivitesh's price rules from [#36](https://github.com/JivExperimenters/group-business/pull/36), and
-all 45 tests pass. Under D14 ([#37](https://github.com/JivExperimenters/group-business/issues/37)) Minh builds the
-interface and Jivitesh owns the logic and reviews. The peer test and the launch choice have not happened yet. Every
+all 49 tests pass. Under D14 ([#37](https://github.com/JivExperimenters/group-business/issues/37)) Minh builds the
+interface and Jivitesh owns the logic and reviews. The peer test has not happened yet, and the launch choice has only
+Jivitesh's reason so far. Every
 price on every page is a made-up demo price.
 
 ## Live Versions
@@ -51,26 +52,25 @@ visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 
 | Check | Run? | Result |
 | --- | --- | --- |
-| `npm test`, December 6 | Run | 45 tests, **45 pass** (36 price rules, 9 storage), against Jivitesh's `quote.js` from #36. |
+| `npm test`, December 7 | Run | 49 tests, **49 pass** (36 price rules, 13 storage), against Jivitesh's `quote.js` from #36. The 4 new storage tests (a `null` entry, a missing reference, wrong-case timing, blocked storage) failed before the fix. |
 | `npm --prefix app run build` (type check, then build) | Run | Passes. |
 | `npm --prefix app run lint` | Run | 0 errors, 12 warnings: fast-refresh notes on the page files and two shadcn components, and state set inside effects (saved data, style guide colors). |
 | `npm run docs:build` | Run | Passes. The five app pages land in `.vitepress/dist/app` next to the docs site. |
 | S1 estimate, A and B | Run | $290.00, $7.25 per shirt; with back 1, $355.00, $8.88 (back print $50, setup $45). Same in both. |
 | S2 date check | Run in B; partly in A | B: 10 days is Rush (+15%, $43.50), total $333.50; 5 days is blocked with focus on the date. A: the timing note updates as the date is typed (30 days shows Standard). Rush and too-soon not yet tried in A. |
 | S3 save, reload, find | Run | Saved with a `CTQ-` reference in A and B, focus on "Request Saved", listed in My Requests. Requests from both were still listed after a reload. Find by Reference checked in B. Print CSS shows only the receipt (read from the stylesheet; a print preview was not opened). |
-| S3 failure paths | Run | Storage blocked: "Couldn't save in this browser…" and nothing saved. In A the message sits right above Save, so it is on screen at 375px. Unreadable saved data (B): a message and Clear Demo Data, which removes only our key. |
+| S3 failure paths | Run | Storage blocked: "Couldn't save in this browser…" and nothing saved. In A the message sits right above Save, so it is on screen at 375px. Unreadable saved data (B), including a `null` entry: a message and Clear Demo Data, which removes only our key, then focus moves to the empty list. |
 | S4 Shop list | Run | One request from A (30 days) and one from B (10 days): newest first, Rush only on the 10-day one, Version A and B tags, still there after a reload. Clear Demo Data asks first with focus on Cancel; Escape returns focus to the button; Delete Demo Data empties storage, hides the button and moves focus to "No requests yet." |
 | S5 messages | Run in A; partly in B | A: an empty club and quantity 12.5 give the right messages, focus moves to the first wrong field, values stay, nothing is saved. B: a too-soon date names the field and moves focus. Quantities 5 and 400 not tried in the page; the tests cover the rule. |
 | Keyboard, Minh's own pass | Run | B: skip link, logo, Start Your Estimate, then the date; Enter moves between steps and saves. A: Start Your Estimate moves focus to the form heading; every field filled from the keyboard; focus lands on "Request Saved", and Start Another Estimate clears the form and returns focus to its heading. |
 | Widths, Minh's own pass | Run at 375, 768 and 1024px | All five pages: no sideways scroll. A shows the price card beside the form at 1024px and below it on phones, with the total repeated next to Save. Buttons, fields and links are 44px or more, apart from the style guide's Secondary and Ghost samples (40px), which the app doesn't use. |
-| Keyboard and phone, Jivitesh's check of A and B ([#28](https://github.com/JivExperimenters/group-business/issues/28), [#29](https://github.com/JivExperimenters/group-business/issues/29)) | Not run | Under D14 Minh built both versions, so Jivitesh checks both. |
+| Keyboard and phone, Jivitesh's check of A and B ([#28](https://github.com/JivExperimenters/group-business/issues/28), [#29](https://github.com/JivExperimenters/group-business/issues/29)) | Run, December 7 | All passed (his comments on #28 and #29). Keyboard only: Tab reaches the form, a 40-shirt order saves with a receipt in A and B, an empty Quantity on Save shows the error and moves focus to Quantity, Next and Back work in B, and Clear Demo Data works in Shop. On his phone: no zooming, no sideways scroll, the date picker opens, Save works, and the request is still there after a reload. He found A "a bit crowded compared to Version B". |
 
 ## Uncoached Peer Test
 
-Jivitesh: Tested both Version A and Version B on keyboard and mobile without coaching:
-- **Keyboard check:** Leaving Quantity empty and pressing Save shows an error and moves focus to the Quantity field in both versions. On Version B, both `Next` and `Back` work from the keyboard. On Shop, `Clear Demo Data` clears the saved data cleanly from the keyboard.
-- **Phone check:** No zooming is needed, there is no sideways scrolling, the date picker opens, Save works, and the saved request is still there after reloading.
-- **Version impression:** I like Version B because it feels more realistic as a shopping site by taking you through multiple tabs, whereas Version A feels like a bit too much on one page.
+Not run yet ([#30](https://github.com/JivExperimenters/group-business/issues/30)). A student outside the team tries A
+and B with no help, using the task above. We record what they did, where they stopped, and which version they finished
+faster. Jivitesh's own keyboard and phone checks are in the Check Results above.
 
 ## Launch Choice
 
