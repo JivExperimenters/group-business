@@ -67,7 +67,10 @@ visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 
 ## Uncoached Peer Test
 
-
+Jivitesh: Tested both Version A and Version B on keyboard and mobile without coaching:
+- **Keyboard check:** Leaving Quantity empty and pressing Save shows an error and moves focus to the Quantity field in both versions. On Version B, both `Next` and `Back` work from the keyboard. On Shop, `Clear Demo Data` clears the saved data cleanly from the keyboard.
+- **Phone check:** No zooming is needed, there is no sideways scrolling, the date picker opens, Save works, and the saved request is still there after reloading.
+- **Version impression:** I like Version B because it feels more realistic as a shopping site by taking you through multiple tabs, whereas Version A feels like a bit too much on one page.
 
 ## Launch Choice
 
