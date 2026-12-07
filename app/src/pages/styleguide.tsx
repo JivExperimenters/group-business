@@ -282,7 +282,7 @@ function StyleGuide() {
 
         <Section id="estimate" title="Estimate" note="The raised estimate panel. The empty state shows until the details are filled in.">
           <div className="grid items-start gap-6 md:grid-cols-2">
-            <EstimateCard estimate={SAMPLE_ESTIMATE} sample />
+            <EstimateCard estimate={SAMPLE_ESTIMATE} />
             <EstimateCard estimate={null} />
           </div>
         </Section>

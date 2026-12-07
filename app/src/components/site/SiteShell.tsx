@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import { InfoCircle } from "reicon-react"
 
 import { Logo } from "@/components/site/Logo"
 
@@ -18,16 +17,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </a>
 
       <header className="border-b">
-        <div className={`${container} flex h-16 items-center justify-between gap-4`}>
+        <div className={`${container} flex h-16 items-center gap-4`}>
           <a href="./" className="inline-flex min-h-11 min-w-11 items-center rounded-4xl">
-            {/* Phones show the mark alone so the demo note still fits on one line. */}
-            <Logo markOnly className="sm:hidden" />
-            <Logo className="max-sm:hidden" />
+            <Logo />
           </a>
-          <p className="inline-flex min-w-0 items-center gap-1.5 rounded-4xl bg-secondary px-3 py-1 text-sm text-secondary-foreground">
-            <InfoCircle className="size-4 shrink-0" aria-hidden="true" />
-            Class demo: prices are made up
-          </p>
         </div>
       </header>
 
@@ -38,8 +31,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <footer className="mt-16 border-t">
         <div className={`${container} flex flex-col gap-2 py-8 text-sm text-muted-foreground`}>
           <p>
-            ClubThread Quotes is an IS117 class project by Jivitesh Duddu and Minh Nguyen. Nothing is printed,
-            charged or sent anywhere.
+            ClubThread Quotes is an IS117 class project by Jivitesh Duddu and Minh Nguyen. Prices are made up, and
+            nothing is printed, charged or sent anywhere.
           </p>
           <p>
             <a href="../" className={link}>

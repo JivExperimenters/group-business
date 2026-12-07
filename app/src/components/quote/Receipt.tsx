@@ -36,35 +36,35 @@ export function Receipt({ record, headingRef }: { record: SavedRequest; headingR
         <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight outline-none">
           Request Saved
         </h2>
-        <div className="w-full sm:ml-auto sm:w-auto sm:text-right">
-          <p className="text-sm text-muted-foreground">Reference</p>
-          <p className="font-mono text-2xl font-bold tracking-wide">{record.reference}</p>
-        </div>
+        <p className="w-full font-mono text-lg font-bold tracking-wide sm:ml-auto sm:w-auto">
+          <span className="sr-only">Reference </span>
+          {record.reference}
+        </p>
       </CardHeader>
 
       <CardContent className="flex flex-col gap-6">
-        <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+        {/* Size carries the order: club first, then the shirts and date, then the quiet saved/status line.
+            The dt labels stay for screen readers only. */}
+        <dl className="flex flex-col gap-2">
           <div>
-            <dt className="text-sm text-muted-foreground">Club</dt>
-            <dd className="font-medium break-words">{record.club}</dd>
+            <dt className="sr-only">Club</dt>
+            <dd className="text-3xl leading-tight font-extrabold tracking-tight break-words">{record.club}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted-foreground">Shirts</dt>
-            <dd className="font-medium">{describeShirts(record)}</dd>
+            <dt className="sr-only">Shirts</dt>
+            <dd className="text-lg">{describeShirts(record)}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted-foreground">Event Date</dt>
-            <dd className="flex flex-wrap items-center gap-2 font-medium">
+            <dt className="sr-only">Event Date</dt>
+            <dd className="flex flex-wrap items-center gap-2 text-lg font-semibold">
               {formatDay(record.eventDate)}
               {record.timing && <TimingBadge timing={record.timing} />}
             </dd>
           </div>
-          <div>
-            <dt className="text-sm text-muted-foreground">Saved</dt>
-            <dd className="font-medium">{formatSavedAt(record.savedAt)}</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted-foreground">Status</dt>
+          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+            <dt className="-mr-2">Saved</dt>
+            <dd>{formatSavedAt(record.savedAt)}</dd>
+            <dt className="sr-only">Status</dt>
             <dd>
               <Badge variant="secondary">{record.status}</Badge>
             </dd>
@@ -73,12 +73,7 @@ export function Receipt({ record, headingRef }: { record: SavedRequest; headingR
 
         <EstimateLines estimate={record} />
 
-        <div className="flex flex-col gap-1">
-          <p className="text-sm text-muted-foreground">
-            Demo estimate, not an invoice. Prices are made up for a class project.
-          </p>
-          <p>Print this for your funding request, and keep the reference to find it again.</p>
-        </div>
+        <p>Print this for your funding request, and keep the reference to find it again.</p>
 
         <Button size="xl" data-no-print className="self-start" onClick={() => window.print()}>
           <Printer data-icon="inline-start" className="size-5" aria-hidden="true" />

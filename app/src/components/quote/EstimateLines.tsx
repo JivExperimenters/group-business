@@ -1,23 +1,16 @@
 import { formatMoney } from "@/lib/format"
-import { WHY } from "@/lib/form"
-import type { Estimate, Line } from "@/lib/types"
+import type { Estimate } from "@/lib/types"
 
-function whyFor(line: Line) {
-  if (line.kind === "timing") return line.label.startsWith("Rush") ? WHY.rush : WHY.standard
-  return WHY[line.kind]
-}
-
-/** The itemized cost rows with their why lines, then Total and Per Shirt. Used by EstimateCard and Receipt. */
+/** The itemized cost rows, then Total and Per Shirt. Used by EstimateCard and Receipt. */
 export function EstimateLines({ estimate }: { estimate: Pick<Estimate, "lines" | "totalCents" | "perShirtCents"> }) {
   return (
     <table className="w-full text-left text-base">
-      <caption className="sr-only">Itemized demo estimate</caption>
+      <caption className="sr-only">Itemized estimate</caption>
       <tbody>
         {estimate.lines.map((line) => (
           <tr key={line.kind} className="border-b">
             <th scope="row" className="py-3 pr-4 align-top font-normal">
               <span className="block font-medium">{line.label}</span>
-              <span className="block text-sm text-muted-foreground">{whyFor(line)}</span>
             </th>
             <td className="py-3 text-right align-top font-semibold whitespace-nowrap tabular-nums">
               {formatMoney(line.cents)}
