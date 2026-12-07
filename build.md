@@ -69,6 +69,7 @@ visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 
 Jivitesh: I like Version B because it feels more realistic as a shopping site by taking you through multiple tabs, whereas Version A feels like a bit too much on one page.
 
+
 ## Launch Choice
 
 Not made yet. The plan predicted A (D3). We choose after the peer test, and each of us writes one reason here.
