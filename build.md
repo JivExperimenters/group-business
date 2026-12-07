@@ -7,9 +7,9 @@
 **Status, December 7, 2026:** the app is a Vite, React, TypeScript, Tailwind and shadcn/ui project (D13,
 [#35](https://github.com/JivExperimenters/group-business/issues/35)). Version A, Version B, Shop Requests and the style
 guide are built on Jivitesh's price rules from [#36](https://github.com/JivExperimenters/group-business/pull/36), and
-all 49 tests pass. Under D14 ([#37](https://github.com/JivExperimenters/group-business/issues/37)) Minh builds the
-interface and Jivitesh owns the logic and reviews. The peer test has not happened yet, and the launch choice has only
-Jivitesh's reason so far. Every
+all 56 tests pass. Under D14 ([#37](https://github.com/JivExperimenters/group-business/issues/37)) Minh builds the
+interface and Jivitesh owns the logic and reviews. The peer test has not happened yet. For the launch choice, both of us
+picked Version B. Every
 price on every page is a made-up demo price.
 
 ## Live Versions
@@ -75,6 +75,8 @@ faster. Jivitesh's own keyboard and phone checks are in the Check Results above.
 ## Launch Choice
 
 Jivitesh: I like Version B because it feels more realistic as a shopping site by taking you through multiple tabs, whereas Version A feels like a bit too much on one page.
+
+Minh: I also prefer Version B because it's more concise and clearer about what to do. It feels like a form with actual progression and clarity.
 
 ## Who Built What
 
