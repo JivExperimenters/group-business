@@ -11,7 +11,8 @@ const ROW_COLORS = {
 
 function message(timing: Timing, daysAway: number | null) {
   if (timing === "standard") return `Standard timing fits: ${daysAway} days away.`
-  if (timing === "rush") return `Rush: ${daysAway} days away. Rush adds 15% to the order.`
+  if (timing === "rush")
+    return `Your event is ${daysAway} days away, so the shirts need rush printing, which adds 15%.`
   return "Pick a date at least 7 days from today."
 }
 

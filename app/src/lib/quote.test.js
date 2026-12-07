@@ -116,7 +116,7 @@ test("estimate adds exactly $65.00 for one back color", () => {
 
 test("estimate adds a 15% rush line when the event is 10 days away", () => {
   const est = estimate(s1({ eventDate: dateAfter(10) }), today);
-  assert.deepEqual(line(est, "timing"), { kind: "timing", label: "Rush: +15%", cents: 4350 });
+  assert.deepEqual(line(est, "timing"), { kind: "timing", label: "Rush printing: +15%", cents: 4350 });
   assert.equal(est.subtotalCents, 29000);
   assert.equal(est.totalCents, 33350);
   assert.equal(est.perShirtCents, 834);
@@ -251,13 +251,13 @@ test("validate accepts the quantity limits 12 and 300", () => {
 });
 
 test("validate rejects front colors outside 1 to 4", () => {
-  const expected = ["Front Colors: pick 1 to 4."];
+  const expected = ["Front Ink Colors: pick 1 to 4."];
   assert.deepEqual(messageFor(s1({ frontColors: 0 }), "frontColors"), expected);
   assert.deepEqual(messageFor(s1({ frontColors: 5 }), "frontColors"), expected);
 });
 
 test("validate rejects back colors outside 0 to 4", () => {
-  const expected = ["Back Colors: pick 0 to 4."];
+  const expected = ["Back Ink Colors: pick 0 to 4."];
   assert.deepEqual(messageFor(s1({ backColors: -1 }), "backColors"), expected);
   assert.deepEqual(messageFor(s1({ backColors: 5 }), "backColors"), expected);
 });
@@ -302,8 +302,8 @@ test("validate returns several problems in field order", () => {
     { field: "club", message: "Club Name: enter your club's name." },
     { field: "blank", message: "Shirt: pick a shirt." },
     { field: "quantity", message: "Quantity: enter a whole number from 12 to 300." },
-    { field: "frontColors", message: "Front Colors: pick 1 to 4." },
-    { field: "backColors", message: "Back Colors: pick 0 to 4." },
+    { field: "frontColors", message: "Front Ink Colors: pick 1 to 4." },
+    { field: "backColors", message: "Back Ink Colors: pick 0 to 4." },
     { field: "eventDate", message: "Event Date: pick your event's date." },
   ]);
 });

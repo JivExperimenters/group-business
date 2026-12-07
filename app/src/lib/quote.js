@@ -71,8 +71,8 @@ export function timingFor(days) {
  *   club         longer than 60 characters                     Club Name: use 60 characters or fewer.
  *   blank        not standard, heavyweight or longsleeve       Shirt: pick a shirt.
  *   quantity     not an integer from 12 to 300                 Quantity: enter a whole number from 12 to 300.
- *   frontColors  not an integer from 1 to 4                    Front Colors: pick 1 to 4.
- *   backColors   not an integer from 0 to 4                    Back Colors: pick 0 to 4.
+ *   frontColors  not an integer from 1 to 4                    Front Ink Colors: pick 1 to 4.
+ *   backColors   not an integer from 0 to 4                    Back Ink Colors: pick 0 to 4.
  *   eventDate    empty or not a real date                      Event Date: pick your event's date.
  *   eventDate    fewer than 7 days away (today and past too)   Event Date: pick a date at least 7 days from today.
  *
@@ -95,10 +95,10 @@ export function validate(input, today) {
     errors.push({ field: "quantity", message: "Quantity: enter a whole number from 12 to 300." });
   }
   if (!Number.isInteger(input.frontColors) || input.frontColors < 1 || input.frontColors > 4) {
-    errors.push({ field: "frontColors", message: "Front Colors: pick 1 to 4." });
+    errors.push({ field: "frontColors", message: "Front Ink Colors: pick 1 to 4." });
   }
   if (!Number.isInteger(input.backColors) || input.backColors < 0 || input.backColors > 4) {
-    errors.push({ field: "backColors", message: "Back Colors: pick 0 to 4." });
+    errors.push({ field: "backColors", message: "Back Ink Colors: pick 0 to 4." });
   }
   const days = daysUntil(input.eventDate, today);
   if (!input.eventDate || !Number.isFinite(days)) {
@@ -132,7 +132,7 @@ export function validate(input, today) {
  *   front   Front print: 2 colors × 40         10000
  *   back    Back print: 1 color × 40            5000
  *   setup   Screen setup: 3 screens             4500
- *   timing  Standard timing  or  Rush: +15%       0
+ *   timing  Standard timing  or  Rush printing: +15%       0
  *
  * Blank names in labels: Standard tee, Heavyweight tee, Long-sleeve tee.
  * Use the singular "color" and "screen" when the count is 1.
@@ -164,7 +164,7 @@ export function estimate(input, today) {
   const daysAway = Number.isFinite(rawDaysAway) ? rawDaysAway : null;
   const timing = daysAway === null ? null : timingFor(daysAway);
   if (timing === "standard") lines.push({ kind: "timing", label: "Standard timing", cents: 0 });
-  if (timing === "rush") lines.push({ kind: "timing", label: "Rush: +15%", cents: Math.round(subtotalCents * 15 / 100) });
+  if (timing === "rush") lines.push({ kind: "timing", label: "Rush printing: +15%", cents: Math.round(subtotalCents * 15 / 100) });
   const totalCents = subtotalCents + (timing === "rush" ? Math.round(subtotalCents * 15 / 100) : 0);
   return { lines, subtotalCents, totalCents, perShirtCents: Math.round(totalCents / input.quantity), timing, daysAway };
 }
