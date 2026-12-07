@@ -68,7 +68,7 @@ const SAMPLE_RUSH: SavedRequest = {
     { kind: "blank", label: "Blank: 60 × Standard tee", cents: 24000 },
     { kind: "front", label: "Front print: 2 colors × 60", cents: 15000 },
     { kind: "setup", label: "Screen setup: 2 screens", cents: 3000 },
-    { kind: "timing", label: "Rush: +15%", cents: 6300 },
+    { kind: "timing", label: "Rush printing: +15%", cents: 6300 },
   ],
   totalCents: 48300,
   perShirtCents: 805,
