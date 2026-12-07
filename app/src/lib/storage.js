@@ -10,8 +10,13 @@
 //   - invalid JSON becomes that same error (the starter let JSON.parse throw its own)
 //   - added clearRequests so the page can recover from unreadable data
 
+import { DESIGN_MAX_CHARS, priceChange } from "./design.js";
+
 /** The one localStorage key this app uses. */
 export const STORAGE_KEY = "clubthread:requests:v1";
+
+/** The one localStorage key for shirt designs, stored as an object by reference. */
+export const DESIGNS_KEY = "clubthread:designs:v1";
 
 /** The newest requests we keep; older ones fall off the end. */
 const MAX_REQUESTS = 30;
@@ -69,6 +74,7 @@ export function saveRequest(fields, storage = localStorage) {
  * Remove every saved request. Only touches this app's key.
  * @param {Storage} [storage] Where to clear. Defaults to localStorage.
  */
+// TODO #46 L4: clearRequests must also remove DESIGNS_KEY.
 export function clearRequests(storage = localStorage) {
   storage.removeItem(STORAGE_KEY);
 }
@@ -79,7 +85,28 @@ export function clearRequests(storage = localStorage) {
  * @param {string} reference The request's "CTQ-" reference.
  * @param {Storage} [storage] Where to delete from. Defaults to localStorage.
  */
+// TODO #46 L4: deleteRequest must also remove that request's design.
 export function deleteRequest(reference, storage = localStorage) {
   const requests = readRequests(storage).filter((request) => request.reference !== reference);
   storage.setItem(STORAGE_KEY, JSON.stringify(requests));
+}
+
+/** Save a design under its request reference. */
+export function saveDesign(design, storage = localStorage) {
+  throw new Error("Not implemented yet: see storage.test.js (#46 L4)");
+}
+
+/** Read one saved design, or null when its reference is unknown. */
+export function readDesign(reference, storage = localStorage) {
+  throw new Error("Not implemented yet: see storage.test.js (#46 L4)");
+}
+
+/** Remove only the saved design with this reference. */
+export function deleteDesign(reference, storage = localStorage) {
+  throw new Error("Not implemented yet: see storage.test.js (#46 L4)");
+}
+
+/** Reprice and save one request after its color counts change. */
+export function updateRequest(reference, counts, today = new Date(), storage = localStorage) {
+  throw new Error("Not implemented yet: see storage.test.js (#46 L4)");
 }

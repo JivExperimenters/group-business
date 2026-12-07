@@ -57,6 +57,14 @@ npm run docs:dev                # the docs site only; the app is not part of it 
 - Copy: no em dashes, no exclamation marks; headings, buttons and labels in Title Case.
 - Dates: read `YYYY-MM-DD` as a local date, `new Date(y, m - 1, d)`. Money: whole cents.
 
+## Shirt Editor Logic (#46)
+
+- The editor is Version B only, agreed in #46; A stays unchanged for the comparison.
+- Logic lives in `app/src/lib/design.js` and the design/update functions in `storage.js`; the contract is `design.d.ts` / `storage.d.ts`; components call these and never compute positions or prices themselves.
+- To implement a task: fill in the stub bodies, run `npm test`, and when a todo test passes remove its `todo` option. Never change a test's assertions, names or inputs; if a test looks wrong, say so in #46.
+- Keep the constants in `design.js` as they are unless #46 changes them.
+- Shirt text typed in the editor is the one other free-text field allowed (besides the club name); still no personal data.
+
 ## Workflow
 
 One issue per task, one branch per issue, a PR that says `Closes #N`, and the other teammate reviews it
