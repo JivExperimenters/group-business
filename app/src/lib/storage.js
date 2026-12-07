@@ -17,26 +17,31 @@ export const STORAGE_KEY = "clubthread:requests:v1";
 const MAX_REQUESTS = 30;
 
 /**
- * Read every saved request, newest first.
+ * Read every saved request, newest first, checking each entry's reference, timing and total.
  * @param {Storage} [storage] Where to read from. Defaults to localStorage.
  * @returns {object[]} The saved requests, or [] when nothing is saved yet.
- * @throws {Error} "Saved requests in this browser can't be read." when the saved text
- *   is not valid JSON or is not an array.
+ * @throws {Error} "Saved requests in this browser can't be read." on any storage access,
+ *   JSON or data validation failure. Entries must be non-null objects with a string
+ *   reference, standard or rush timing, and a finite totalCents number.
  */
-export function readRequests(storage = localStorage) {
-  const saved = storage.getItem(STORAGE_KEY);
-  if (!saved) return [];
-
-  let requests;
+export function readRequests(storage) {
   try {
-    requests = JSON.parse(saved);
+    const saved = (storage ?? localStorage).getItem(STORAGE_KEY);
+    if (!saved) return [];
+
+    const requests = JSON.parse(saved);
+    if (!Array.isArray(requests) || !requests.every((request) =>
+      request !== null && typeof request === "object" &&
+      typeof request.reference === "string" &&
+      (request.timing === "standard" || request.timing === "rush") &&
+      Number.isFinite(request.totalCents)
+    )) {
+      throw new Error("Saved requests in this browser can't be read.");
+    }
+    return requests;
   } catch {
     throw new Error("Saved requests in this browser can't be read.");
   }
-  if (!Array.isArray(requests)) {
-    throw new Error("Saved requests in this browser can't be read.");
-  }
-  return requests;
 }
 
 /**
@@ -66,4 +71,15 @@ export function saveRequest(fields, storage = localStorage) {
  */
 export function clearRequests(storage = localStorage) {
   storage.removeItem(STORAGE_KEY);
+}
+
+/**
+ * Remove the one request with this reference. Unknown references change nothing.
+ * Read and write errors go to the caller, like saveRequest.
+ * @param {string} reference The request's "CTQ-" reference.
+ * @param {Storage} [storage] Where to delete from. Defaults to localStorage.
+ */
+export function deleteRequest(reference, storage = localStorage) {
+  const requests = readRequests(storage).filter((request) => request.reference !== reference);
+  storage.setItem(STORAGE_KEY, JSON.stringify(requests));
 }

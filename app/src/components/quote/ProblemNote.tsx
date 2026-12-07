@@ -3,7 +3,7 @@ import { AlertCircle } from "reicon-react"
 
 import { Alert, AlertDescription } from "@/components/ui/alert"
 
-/** A one-line problem, for example quote.js not being built yet or a save that failed. */
+/** A one-line problem, such as a thrown rules error caught by runRules or a save that failed. */
 export function ProblemNote({ children }: { children: ReactNode }) {
   return (
     <Alert variant="destructive" role="alert">

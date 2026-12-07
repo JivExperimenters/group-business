@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Search, Trash } from "reicon-react"
 
 import { ProblemNote } from "@/components/quote/ProblemNote"
@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { clearRequests, readRequests } from "@/lib/storage"
+import { clearRequests, deleteRequest, readRequests } from "@/lib/storage"
 import type { SavedRequest } from "@/lib/types"
 
 const emptyCard = "rounded-2xl border border-dashed bg-card/60 p-6 text-center text-muted-foreground"
@@ -32,6 +32,9 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
   const [query, setQuery] = useState("")
   // Goes up after Clear Demo Data, so the list is read again.
   const [clearCount, setClearCount] = useState(0)
+  const emptyRef = useRef<HTMLParagraphElement>(null)
+  const focusEmptyAfterClear = useRef(false)
+  const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
     try {
@@ -43,12 +46,33 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
     }
   }, [refreshKey, clearCount])
 
+  // Focus the empty message once after a clear.
+  useEffect(() => {
+    if (focusEmptyAfterClear.current) {
+      focusEmptyAfterClear.current = false
+      emptyRef.current?.focus()
+    }
+  }, [requests, problem])
+
+  function remove(reference: string) {
+    try {
+      deleteRequest(reference)
+      setRequests((current) => current.filter((request) => request.reference !== reference))
+    } catch {
+      // Storage is blocked: reading again shows the problem note.
+      setClearCount((count) => count + 1)
+    }
+    // The X that had focus is gone, so focus lands on the heading instead of the page top.
+    headingRef.current?.focus()
+  }
+
   function clearDemoData() {
     try {
       clearRequests()
     } catch {
       // Storage is blocked: reading again shows the same problem, which is the honest result.
     }
+    focusEmptyAfterClear.current = true
     setClearCount((count) => count + 1)
   }
 
@@ -57,7 +81,7 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
 
   return (
     <section id="my-requests" aria-labelledby="my-requests-title" className="flex flex-col gap-6">
-      <h2 id="my-requests-title" className="text-2xl font-bold tracking-tight">
+      <h2 ref={headingRef} tabIndex={-1} id="my-requests-title" className="text-3xl font-extrabold tracking-tight outline-none">
         My Requests
       </h2>
 
@@ -68,18 +92,18 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
             <AlertDialogTrigger asChild>
               <Button variant="outline" size="xl">
                 <Trash data-icon="inline-start" className="size-5" aria-hidden="true" />
-                Clear Demo Data
+                Clear Saved Requests
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Clear Demo Data?</AlertDialogTitle>
-                <AlertDialogDescription>Delete the demo requests saved in this browser?</AlertDialogDescription>
+                <AlertDialogTitle>Clear Saved Requests?</AlertDialogTitle>
+                <AlertDialogDescription>Delete every request saved in this browser?</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel size="xl">Cancel</AlertDialogCancel>
                 <AlertDialogAction variant="destructive" size="xl" onClick={clearDemoData}>
-                  Delete Demo Data
+                  Delete Requests
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -109,11 +133,11 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
           {shown.length > 0 ? (
             <ul className="flex flex-col gap-3">
               {shown.map((request) => (
-                <RequestItem key={request.reference} request={request} />
+                <RequestItem key={request.reference} request={request} onDelete={() => remove(request.reference)} />
               ))}
             </ul>
           ) : (
-            <p role="status" className={emptyCard}>
+            <p ref={emptyRef} tabIndex={-1} className={emptyCard}>
               {requests.length === 0 ? "No saved requests in this browser yet." : "No request with that reference."}
             </p>
           )}

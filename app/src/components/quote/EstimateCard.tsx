@@ -1,20 +1,17 @@
-import { Check, Receipt } from "reicon-react"
+import { Receipt } from "reicon-react"
 import { cn } from "cn"
 
 import { EstimateLines } from "@/components/quote/EstimateLines"
 import { TimingBadge } from "@/components/quote/TimingBadge"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import type { Estimate } from "@/lib/types"
 
 /** The live estimate panel. null (details still missing) shows a dashed placeholder card. */
 export function EstimateCard({
   estimate,
-  sample = false,
   className,
 }: {
   estimate: Estimate | null
-  sample?: boolean
   className?: string
 }) {
   if (!estimate) {
@@ -33,22 +30,14 @@ export function EstimateCard({
 
   return (
     <Card className={cn("text-base shadow-lg shadow-foreground/5", className)}>
-      <CardHeader className="flex flex-wrap items-center justify-between gap-2">
-        {sample ? (
-          // The sand fill sets the hero's sample apart from a visitor's own estimate.
-          <Badge variant="secondary">Sample Demo Estimate</Badge>
-        ) : (
-          <Badge variant="outline">Demo Estimate</Badge>
-        )}
-        {estimate.timing && <TimingBadge timing={estimate.timing} />}
-      </CardHeader>
+      {estimate.timing && (
+        <CardHeader className="flex flex-wrap items-center justify-end gap-2">
+          <TimingBadge timing={estimate.timing} />
+        </CardHeader>
+      )}
       <CardContent>
         <EstimateLines estimate={estimate} />
       </CardContent>
-      <CardFooter className="gap-2 border-t text-sm text-muted-foreground">
-        <Check className="size-4 shrink-0" aria-hidden="true" />
-        <p>No hidden fees: every cost is a line above.</p>
-      </CardFooter>
     </Card>
   )
 }
