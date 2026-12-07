@@ -8,6 +8,7 @@ import {
 } from "./storage.js";
 
 const CANT_READ = "Saved requests in this browser can't be read.";
+const request = (fields) => ({ timing: "standard", totalCents: 29000, ...fields });
 
 // A tiny in-memory stand-in for localStorage.
 function fakeStorage() {
@@ -37,7 +38,7 @@ test("saving returns a CTQ reference, an ISO date, Pending status and the given 
 
 test("a saved request is found again by a fresh read (the reload case)", () => {
   const storage = fakeStorage();
-  const saved = saveRequest(fields, storage);
+  const saved = saveRequest(request(fields), storage);
   const found = readRequests(storage);
   assert.equal(found.length, 1);
   assert.deepEqual(found[0], saved);
@@ -45,8 +46,8 @@ test("a saved request is found again by a fresh read (the reload case)", () => {
 
 test("the newest request comes first", () => {
   const storage = fakeStorage();
-  const first = saveRequest({ club: "First" }, storage);
-  const second = saveRequest({ club: "Second" }, storage);
+  const first = saveRequest(request({ club: "First" }), storage);
+  const second = saveRequest(request({ club: "Second" }), storage);
   const found = readRequests(storage);
   assert.deepEqual(
     found.map((r) => r.reference),
@@ -56,7 +57,7 @@ test("the newest request comes first", () => {
 
 test("keeps only the 30 newest requests", () => {
   const storage = fakeStorage();
-  for (let i = 1; i <= 31; i++) saveRequest({ club: "Club " + i }, storage);
+  for (let i = 1; i <= 31; i++) saveRequest(request({ club: "Club " + i }), storage);
   const found = readRequests(storage);
   assert.equal(found.length, 30);
   assert.equal(found[0].club, "Club 31");
@@ -75,6 +76,32 @@ test("saved JSON that is not an array throws the can't-be-read message", () => {
   assert.throws(() => readRequests(storage), { message: CANT_READ });
 });
 
+test("an array containing null throws the can't-be-read message", () => {
+  const storage = fakeStorage();
+  storage.setItem(STORAGE_KEY, JSON.stringify([null]));
+  assert.throws(() => readRequests(storage), { message: CANT_READ });
+});
+
+test("an entry without a reference throws the can't-be-read message", () => {
+  const storage = fakeStorage();
+  storage.setItem(STORAGE_KEY, JSON.stringify([{ timing: "standard", totalCents: 29000 }]));
+  assert.throws(() => readRequests(storage), { message: CANT_READ });
+});
+
+test("an entry with wrong-case timing throws the can't-be-read message", () => {
+  const storage = fakeStorage();
+  storage.setItem(STORAGE_KEY, JSON.stringify([{ reference: "CTQ-12345678", timing: "Standard", totalCents: 29000 }]));
+  assert.throws(() => readRequests(storage), { message: CANT_READ });
+});
+
+test("blocked storage throws the can't-be-read message instead of its own text", () => {
+  const storage = fakeStorage();
+  storage.getItem = () => {
+    throw new Error("Storage access blocked");
+  };
+  assert.throws(() => readRequests(storage), { message: CANT_READ });
+});
+
 test("clearing removes our key and leaves other keys alone", () => {
   const storage = fakeStorage();
   storage.setItem("something-else", "keep me");
@@ -87,7 +114,7 @@ test("clearing removes our key and leaves other keys alone", () => {
 
 test("a full storage makes saving throw and keeps the old list", () => {
   const storage = fakeStorage();
-  const kept = saveRequest({ club: "Kept" }, storage);
+  const kept = saveRequest(request({ club: "Kept" }), storage);
   storage.setItem = () => {
     throw new Error("QuotaExceededError");
   };

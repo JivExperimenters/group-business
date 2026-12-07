@@ -3,7 +3,7 @@ import type { RequestFields, SavedRequest } from "./types"
 
 export const STORAGE_KEY: "clubthread:requests:v1"
 
-/** Saved requests, newest first. Throws "Saved requests in this browser can't be read." on bad data. */
+/** Saved requests, newest first, validated for string reference, standard/rush timing and finite totalCents. Throws "Saved requests in this browser can't be read." on any storage access, JSON or validation failure. */
 export function readRequests(storage?: Storage): SavedRequest[]
 
 /** Saves the request (keeps the newest 30) and returns it with its CTQ- reference. Throws if storage is full or blocked. */
