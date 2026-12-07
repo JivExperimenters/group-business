@@ -1,5 +1,5 @@
-// Every call into quote.js goes through runRules. quote.js may still be a stub that throws, and a
-// throw must become a message on the page, never a blank screen.
+// quote.js is built. runRules turns any error thrown by a rules call into a problem
+// message the page shows.
 
 export type RulesResult<T> = { ok: true; value: T } | { ok: false; problem: string }
 

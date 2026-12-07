@@ -64,8 +64,14 @@ const SAMPLE_RUSH: SavedRequest = {
   eventDate: daysFromToday(10),
   version: "A",
   timing: "rush",
-  totalCents: 41400,
-  perShirtCents: 690,
+  lines: [
+    { kind: "blank", label: "Blank: 60 × Standard tee", cents: 24000 },
+    { kind: "front", label: "Front print: 2 colors × 60", cents: 15000 },
+    { kind: "setup", label: "Screen setup: 2 screens", cents: 3000 },
+    { kind: "timing", label: "Rush: +15%", cents: 6300 },
+  ],
+  totalCents: 48300,
+  perShirtCents: 805,
   reference: "CTQ-81D03BE6",
 }
 
@@ -81,7 +87,7 @@ const SAMPLE_VALUES: FormValues = {
 const QUANTITY_ERROR = "Quantity: enter a whole number from 12 to 300."
 const SAMPLE_ERRORS: ValidationError[] = [
   { field: "quantity", message: QUANTITY_ERROR },
-  { field: "eventDate", message: "Event Date: pick a day at least 7 days from today." },
+  { field: "eventDate", message: "Event Date: pick a date at least 7 days from today." },
 ]
 
 // Each swatch reads its value from the page's CSS at runtime, so this list holds names, never colors.
@@ -284,7 +290,7 @@ function StyleGuide() {
         <Section id="messages" title="Messages" note="Destructive alerts. The summary lists every wrong field; a problem note is one line.">
           <div className="flex max-w-2xl flex-col gap-4">
             <ErrorSummary errors={SAMPLE_ERRORS} />
-            <ProblemNote>quote.js is not built yet (task T3 in the plan).</ProblemNote>
+            <ProblemNote>Couldn't save in this browser. Your estimate is still on this page.</ProblemNote>
           </div>
         </Section>
 
