@@ -7,7 +7,7 @@ function whyFor(line: Line) {
   return WHY[line.kind]
 }
 
-/** The itemized cost rows with their why lines, then Total and Per shirt. Used by EstimateCard and Receipt. */
+/** The itemized cost rows with their why lines, then Total and Per Shirt. Used by EstimateCard and Receipt. */
 export function EstimateLines({ estimate }: { estimate: Pick<Estimate, "lines" | "totalCents" | "perShirtCents"> }) {
   return (
     <table className="w-full text-left text-base">
@@ -36,7 +36,7 @@ export function EstimateLines({ estimate }: { estimate: Pick<Estimate, "lines" |
         </tr>
         <tr className="text-sm text-muted-foreground">
           <th scope="row" className="pt-1 font-normal">
-            Per shirt
+            Per Shirt
           </th>
           <td className="pt-1 text-right whitespace-nowrap tabular-nums">{formatMoney(estimate.perShirtCents)}</td>
         </tr>
