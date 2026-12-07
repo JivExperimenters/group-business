@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Search, Trash } from "reicon-react"
 
 import { ProblemNote } from "@/components/quote/ProblemNote"
@@ -32,6 +32,8 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
   const [query, setQuery] = useState("")
   // Goes up after Clear Demo Data, so the list is read again.
   const [clearCount, setClearCount] = useState(0)
+  const emptyRef = useRef<HTMLParagraphElement>(null)
+  const focusEmptyAfterClear = useRef(false)
 
   useEffect(() => {
     try {
@@ -43,12 +45,21 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
     }
   }, [refreshKey, clearCount])
 
+  // Focus the empty message once after a clear.
+  useEffect(() => {
+    if (focusEmptyAfterClear.current) {
+      focusEmptyAfterClear.current = false
+      emptyRef.current?.focus()
+    }
+  }, [requests, problem])
+
   function clearDemoData() {
     try {
       clearRequests()
     } catch {
       // Storage is blocked: reading again shows the same problem, which is the honest result.
     }
+    focusEmptyAfterClear.current = true
     setClearCount((count) => count + 1)
   }
 
@@ -113,7 +124,7 @@ export function MyRequests({ refreshKey = 0 }: { refreshKey?: number }) {
               ))}
             </ul>
           ) : (
-            <p role="status" className={emptyCard}>
+            <p ref={emptyRef} tabIndex={-1} className={emptyCard}>
               {requests.length === 0 ? "No saved requests in this browser yet." : "No request with that reference."}
             </p>
           )}
