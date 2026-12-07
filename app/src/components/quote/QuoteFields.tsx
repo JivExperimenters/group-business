@@ -26,8 +26,8 @@ const HINTS: Partial<Record<FieldName, string>> = {
 }
 
 const HELP: Partial<Record<FieldName, string>> = {
-  frontColors: "Ink colors in your front design, not the shirt color. A black logo is 1, red and white is 2. Each color adds to the price.",
-  backColors: "Ink colors in your back design. None leaves the back blank. Each color adds to the price.",
+  frontColors: "Amount of different colors on your front design, not the shirt color. A black logo is 1, red and white is 2. Each color adds to the price.",
+  backColors: "Amount of different colors on your back design. None leaves the back blank. Each color adds to the price.",
 }
 
 const inputClass = "h-11 text-base md:text-base"
