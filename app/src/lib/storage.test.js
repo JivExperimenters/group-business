@@ -1,12 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  DESIGNS_KEY,
   STORAGE_KEY,
-  readRequests,
-  saveRequest,
   clearRequests,
+  deleteDesign,
   deleteRequest,
+  readDesign,
+  readRequests,
+  saveDesign,
+  saveRequest,
+  updateRequest,
 } from "./storage.js";
+import { DESIGN_MAX_CHARS } from "./design.js";
+import { estimate, validate } from "./quote.js";
 
 const CANT_READ = "Saved requests in this browser can't be read.";
 const request = (fields) => ({ timing: "standard", totalCents: 29000, ...fields });
@@ -139,4 +146,136 @@ test("a full storage makes saving throw and keeps the old list", () => {
     message: "QuotaExceededError",
   });
   assert.deepEqual(readRequests(storage), [kept]);
+});
+
+// ---------- #46 L4: saved designs and request updates ----------
+
+const editorToday = new Date(2026, 11, 1);
+
+function editorDateAfter(days) {
+  const date = new Date(editorToday.getFullYear(), editorToday.getMonth(), editorToday.getDate() + days);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function s1SavedRequest(overrides = {}) {
+  const input = {
+    club: "Robotics Club",
+    blank: "standard",
+    quantity: 40,
+    frontColors: 2,
+    backColors: 0,
+    eventDate: editorDateAfter(21),
+    ...overrides,
+  };
+  const result = estimate(input, editorToday);
+  return {
+    reference: "CTQ-1234ABCD",
+    savedAt: "2026-12-01T12:00:00.000Z",
+    version: "B",
+    ...input,
+    timing: "standard",
+    lines: result.lines,
+    totalCents: 29000,
+    perShirtCents: result.perShirtCents,
+    status: "Pending",
+  };
+}
+
+function design(reference = "CTQ-1234ABCD", overrides = {}) {
+  return {
+    reference,
+    shirtColor: "white",
+    sides: { front: [], back: [] },
+    ...overrides,
+  };
+}
+
+test("a saved design reads back equal", { todo: "#46 L4" }, () => {
+  const storage = fakeStorage();
+  const saved = design();
+  saveDesign(saved, storage);
+  assert.deepEqual(readDesign(saved.reference, storage), saved);
+});
+
+test("an unknown design reference reads as null", { todo: "#46 L4" }, () => {
+  assert.equal(readDesign("CTQ-00000000", fakeStorage()), null);
+});
+
+test("a design over DESIGN_MAX_CHARS is refused and nothing is stored", { todo: "#46 L4" }, () => {
+  const storage = fakeStorage();
+  const tooLarge = design("CTQ-LARGE000", { shirtColor: "x".repeat(DESIGN_MAX_CHARS) });
+  assert.throws(() => saveDesign(tooLarge, storage), {
+    message: "This design is too large to save. Try a smaller logo.",
+  });
+  assert.equal(storage.getItem(DESIGNS_KEY), null);
+});
+
+test("deleteDesign removes only that design", { todo: "#46 L4" }, () => {
+  const storage = fakeStorage();
+  const removed = design("CTQ-REMOVED1");
+  const kept = design("CTQ-KEPT0001");
+  saveDesign(removed, storage);
+  saveDesign(kept, storage);
+  deleteDesign(removed.reference, storage);
+  assert.equal(readDesign(removed.reference, storage), null);
+  assert.deepEqual(readDesign(kept.reference, storage), kept);
+});
+
+test("unreadable designs JSON throws the design read message", { todo: "#46 L4" }, () => {
+  const storage = fakeStorage();
+  storage.setItem(DESIGNS_KEY, "{not json");
+  assert.throws(() => readDesign("CTQ-1234ABCD", storage), {
+    message: "Saved designs in this browser can't be read.",
+  });
+});
+
+test("deleteRequest also removes the request's design", { todo: "#46 L4" }, () => {
+  const storage = fakeStorage();
+  const saved = saveRequest(request(fields), storage);
+  saveDesign(design(saved.reference), storage);
+  deleteRequest(saved.reference, storage);
+  assert.equal(readDesign(saved.reference, storage), null);
+});
+
+test("clearRequests also removes all designs", { todo: "#46 L4" }, () => {
+  const storage = fakeStorage();
+  saveDesign(design(), storage);
+  clearRequests(storage);
+  assert.equal(storage.getItem(DESIGNS_KEY), null);
+});
+
+test("updateRequest adds a back color and stores the repriced request", { todo: "#46 L4" }, () => {
+  const storage = fakeStorage();
+  const before = s1SavedRequest();
+  storage.setItem(STORAGE_KEY, JSON.stringify([before]));
+  updateRequest(before.reference, { backColors: 1 }, editorToday, storage);
+  const updated = readRequests(storage)[0];
+  assert.equal(updated.totalCents, 35500);
+  assert.ok(updated.lines.some((line) => line.kind === "back"));
+  assert.equal(updated.reference, before.reference);
+  assert.equal(updated.club, before.club);
+  assert.equal(updated.savedAt, before.savedAt);
+  assert.equal(new Date(updated.updatedAt).toISOString(), updated.updatedAt);
+});
+
+test("updateRequest rejects an event 5 days away and leaves the request unchanged", { todo: "#46 L4" }, () => {
+  const storage = fakeStorage();
+  const saved = s1SavedRequest();
+  storage.setItem(STORAGE_KEY, JSON.stringify([saved]));
+  const before = readRequests(storage);
+  const fiveDaysBeforeEvent = new Date(2026, 11, 17);
+  const expected = validate(saved, fiveDaysBeforeEvent).find((error) => error.field === "eventDate").message;
+  assert.throws(() => updateRequest(saved.reference, { backColors: 1 }, fiveDaysBeforeEvent, storage), {
+    message: expected,
+  });
+  assert.deepEqual(readRequests(storage), before);
+});
+
+test("updateRequest rejects an unknown reference", { todo: "#46 L4" }, () => {
+  assert.throws(() => updateRequest("CTQ-00000000", { backColors: 1 }, editorToday, fakeStorage()), {
+    message: "That request isn't saved in this browser.",
+  });
 });
