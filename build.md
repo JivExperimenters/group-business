@@ -8,8 +8,8 @@
 [#35](https://github.com/JivExperimenters/group-business/issues/35)). Version A, Version B, Shop Requests and the style
 guide are built on Jivitesh's price rules from [#36](https://github.com/JivExperimenters/group-business/pull/36), and
 all 56 tests pass. Under D14 ([#37](https://github.com/JivExperimenters/group-business/issues/37)) Minh builds the
-interface and Jivitesh owns the logic and reviews. A tester outside the team tried Version B twice: once before the
-Rush and ink color fixes and once after (see the Uncoached Peer Test below). For the launch choice, both of us
+interface and Jivitesh owns the logic and reviews. A tester outside the team tried Version B twice, once before the
+Rush and ink color fixes and once after, then tried Version A (see the Uncoached Peer Test below). For the launch choice, both of us
 picked Version B. Every
 price on every page is a made-up demo price.
 
@@ -69,14 +69,16 @@ visitor's browser under `clubthread:requests:v1`. Nothing is sent anywhere.
 
 ## Uncoached Peer Test
 
-JL, a friend of Minh's from high school, outside the team and outside IS117, tried Version B (the one we'd launch) on
-the live site with no coaching, using the task card from [#30](https://github.com/JivExperimenters/group-business/issues/30).
-Version A has not had a peer run yet. Jivitesh's own keyboard and phone checks are in the Check Results above.
+JL, a friend of Minh's from high school, outside the team and outside IS117, tried both versions on the live site with
+no coaching, using the task card from [#30](https://github.com/JivExperimenters/group-business/issues/30): Version B
+(the one we'd launch) twice, then Version A. JL came to A already knowing B, which may make A feel easier. Jivitesh's
+own keyboard and phone checks are in the Check Results above.
 
 | Round | Version | Time to a saved request | Where they got stuck |
 | --- | --- | --- | --- |
 | 1, before the fixes ([#47](https://github.com/JivExperimenters/group-business/issues/47)) | B | 2:50. JL is slower than most with computers, so this is an upper bound, not a benchmark. | Didn't understand what Rush meant, and wasn't sure what the "Front Colors" fields counted. |
 | 2, after the fixes in [PR #50](https://github.com/JivExperimenters/group-business/pull/50), December 7 | B | Not timed. | Nowhere. Rush and the ink color fields were clear this time. |
+| 3, December 7 | A | Not timed. | Nowhere. The run was clean and JL had no comments on the flow. The one unclear part was what the "Screen setup" charge on the estimate is. |
 
 **What changed between rounds:** the Rush note now says why (the event is under 14 days away, so rush printing adds
 15%), and the color fields are now Front Ink Colors and Back Ink Colors, with a (?) that explains the count.
@@ -85,8 +87,15 @@ Version A has not had a peer run yet. Jivitesh's own keyboard and phone checks a
 2026: $333.50 with Rush (+15%, $43.50), $8.34 per shirt. JL picked a date 13 days away, so Rush applied, although the
 task card says the event is three weeks out.
 
+**Round 3, Version A:** as Minh relayed it, JL thought A would probably work better as just the mobile layout. A and
+B share the fields and labels, so A already had the Rush and ink color fixes from round 2.
+
+**Not fixed yet:** the estimate doesn't say what the "Screen setup" charge is (one screen per ink color). It is the
+same line in both versions.
+
 **Saved for later:** in round 1, JL also tried 300 shirts and expected a bulk discount. That changes the price rules
-in both versions, so it needs its own issue and Jivitesh's call.
+in both versions, so it has its own issue,
+[#48](https://github.com/JivExperimenters/group-business/issues/48), for Jivitesh's call.
 
 ## Launch Choice
 
