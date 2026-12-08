@@ -1,5 +1,5 @@
 import type { Ref } from "react"
-import { CheckCircle, Printer } from "reicon-react"
+import { CheckCircle, Printer, Tshirt } from "reicon-react"
 
 import { EstimateLines } from "@/components/quote/EstimateLines"
 import { TimingBadge } from "@/components/quote/TimingBadge"
@@ -75,10 +75,25 @@ export function Receipt({ record, headingRef }: { record: SavedRequest; headingR
 
         <p>Print this for your funding request, and keep the reference to find it again.</p>
 
-        <Button size="xl" data-no-print className="self-start" onClick={() => window.print()}>
-          <Printer data-icon="inline-start" className="size-5" aria-hidden="true" />
-          Print for Your Funding Request
-        </Button>
+        {record.version === "B" ? (
+          <div className="flex flex-wrap gap-3" data-no-print>
+            <Button asChild size="xl">
+              <a href={`editor.html?ref=${encodeURIComponent(record.reference)}`}>
+                <Tshirt data-icon="inline-start" className="size-5" aria-hidden="true" />
+                Design Your Shirt
+              </a>
+            </Button>
+            <Button size="xl" onClick={() => window.print()}>
+              <Printer data-icon="inline-start" className="size-5" aria-hidden="true" />
+              Print for Your Funding Request
+            </Button>
+          </div>
+        ) : (
+          <Button size="xl" data-no-print className="self-start" onClick={() => window.print()}>
+            <Printer data-icon="inline-start" className="size-5" aria-hidden="true" />
+            Print for Your Funding Request
+          </Button>
+        )}
       </CardContent>
     </Card>
   )
