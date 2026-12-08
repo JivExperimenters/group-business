@@ -8,6 +8,7 @@ import { Receipt } from "@/components/quote/Receipt"
 import { RequestItem } from "@/components/quote/RequestItem"
 import { TimingBadge } from "@/components/quote/TimingBadge"
 import { TimingNote } from "@/components/quote/TimingNote"
+import { ShirtStage } from "@/components/editor/ShirtStage"
 import { Logo } from "@/components/site/Logo"
 import { SiteShell } from "@/components/site/SiteShell"
 import { Button } from "@/components/ui/button"
@@ -135,6 +136,7 @@ const SECTIONS = [
   { id: "estimate", title: "Estimate" },
   { id: "messages", title: "Messages" },
   { id: "receipt-and-requests", title: "Receipt and Requests" },
+  { id: "shirt-mockup", title: "Shirt Mockup" },
 ]
 
 const TIMINGS: { timing: Timing; daysAway: number }[] = [
@@ -302,6 +304,27 @@ function StyleGuide() {
             <RequestItem request={SAMPLE_RECEIPT} />
             <RequestItem request={SAMPLE_RUSH} />
           </ul>
+        </Section>
+
+        <Section id="shirt-mockup" title="Shirt Mockup" note="The editor's shirt, front and back. The dashed box is the 12 × 14 in print area.">
+          <div className="grid max-w-2xl gap-6 sm:grid-cols-2">
+            <ShirtStage side="front" shirtColor="#ffffff" />
+            <ShirtStage side="back" shirtColor="#1f2a44" />
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Drawing: “TShirt Template” by nicubunu,{" "}
+            <a href="https://openclipart.org/detail/12463" className="text-primary underline-offset-4 hover:underline">
+              Openclipart
+            </a>
+            , public domain (CC0), via{" "}
+            <a
+              href="https://freesvg.org/male-t-shirt-template-vector-drawing"
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              FreeSVG
+            </a>
+            . Labels removed and split into front and back files.
+          </p>
         </Section>
       </div>
     </SiteShell>
