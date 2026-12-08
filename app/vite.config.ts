@@ -17,6 +17,7 @@ export default defineConfig({
     index: page("index"),
     a: page("a"),
     b: page("b"),
+    editor: page("editor"),
     shop: page("shop"),
     styleguide: page("styleguide"),
   },
