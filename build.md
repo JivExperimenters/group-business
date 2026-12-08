@@ -13,6 +13,9 @@ Rush and ink color fixes and once after, then tried Version A (see the Uncoached
 picked Version B. Every
 price on every page is a made-up demo price.
 
+> **Version B is now the main version.** It's the one we launched, and the shirt editor builds on it. Version A stays
+> live for comparison.
+
 ## Live Versions
 
 `deploy.yml` publishes these from main. It has been the only Pages workflow since #38 deleted the Jekyll one (T0,
