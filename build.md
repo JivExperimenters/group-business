@@ -4,6 +4,12 @@
 **Repository:** [JivExperimenters/group-business](https://github.com/JivExperimenters/group-business) ·
 **Plan:** [Two Ways to Get an Estimate](./plan.md) · **Tracking issue:** [#31](https://github.com/JivExperimenters/group-business/issues/31)
 
+::: tip Version B is the main version
+[Version B: Date First, Three Steps](https://jivexperimenters.github.io/group-business/app/b.html) is the version we
+launched, and the one we keep building on, including the shirt editor. Version A stays live only so the two can be
+compared.
+:::
+
 **Status, December 7, 2026:** the app is a Vite, React, TypeScript, Tailwind and shadcn/ui project (D13,
 [#35](https://github.com/JivExperimenters/group-business/issues/35)). Version A, Version B, Shop Requests and the style
 guide are built on Jivitesh's price rules from [#36](https://github.com/JivExperimenters/group-business/pull/36), and
@@ -13,9 +19,6 @@ Rush and ink color fixes and once after, then tried Version A (see the Uncoached
 picked Version B. Every
 price on every page is a made-up demo price.
 
-> **Version B is now the main version.** It's the one we launched, and the shirt editor builds on it. Version A stays
-> live for comparison.
-
 ## Live Versions
 
 `deploy.yml` publishes these from main. It has been the only Pages workflow since #38 deleted the Jekyll one (T0,
@@ -23,8 +26,8 @@ price on every page is a made-up demo price.
 
 | Page | Live link | Built? |
 | --- | --- | --- |
-| Version A: Estimate Beside the Form | [app/a.html](https://jivexperimenters.github.io/group-business/app/a.html) | Built (T5, [#25](https://github.com/JivExperimenters/group-business/issues/25)). |
-| Version B: Date First, Three Steps | [app/b.html](https://jivexperimenters.github.io/group-business/app/b.html) | Built (T6, [#26](https://github.com/JivExperimenters/group-business/issues/26)). |
+| Version A: Estimate Beside the Form | [app/a.html](https://jivexperimenters.github.io/group-business/app/a.html) | Built (T5, [#25](https://github.com/JivExperimenters/group-business/issues/25)). Kept for comparison. |
+| Version B: Date First, Three Steps | [app/b.html](https://jivexperimenters.github.io/group-business/app/b.html) | **Main version.** Built (T6, [#26](https://github.com/JivExperimenters/group-business/issues/26)). |
 | Shop Requests | [app/shop.html](https://jivexperimenters.github.io/group-business/app/shop.html) | Built (T7, [#27](https://github.com/JivExperimenters/group-business/issues/27)). |
 | Style Guide | [app/styleguide.html](https://jivexperimenters.github.io/group-business/app/styleguide.html) | Built. Reads its colors live from the same `app/src/index.css` as the app. |
 | Hero previews | [Modernist](https://jivexperimenters.github.io/group-business/explorations/hero-modernist.html) · [Postmodern](https://jivexperimenters.github.io/group-business/explorations/hero-postmodern.html) | Built. Modernist chosen (D12), then replaced by the warm campus look (D13). |
