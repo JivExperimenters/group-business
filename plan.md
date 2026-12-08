@@ -2,7 +2,7 @@
 
 Step 2 of the shared ClubThread Quotes record. It builds on the [research](./), the [competitor notes](./competitors.md) and the [brand and positions](./brand-studio.md).
 
-**Status, 2026-12-05:** this is the **combined plan** that the Build follows ([#19](https://github.com/JivExperimenters/group-business/issues/19)). It merges Jivitesh's plan ([PR #12](https://github.com/JivExperimenters/group-business/pull/12)) and Minh's plan (branch `Minh-Planning`, [#15](https://github.com/JivExperimenters/group-business/issues/15)). [What Each Plan Brought](#what-each-plan-brought) shows where they differed and what we kept. Minh approved decisions D1 to D13; D14 was agreed by both of us. Jivitesh's answers are pending in [#13](https://github.com/JivExperimenters/group-business/issues/13).
+**Status, 2026-12-07:** this is the **combined plan** that the Build follows ([#19](https://github.com/JivExperimenters/group-business/issues/19)). It merges Jivitesh's plan ([PR #12](https://github.com/JivExperimenters/group-business/pull/12)) and Minh's plan (branch `Minh-Planning`, [#15](https://github.com/JivExperimenters/group-business/issues/15)). [What Each Plan Brought](#what-each-plan-brought) shows where they differed and what we kept. Minh approved D1 to D13; both teammates agreed D14. Jivitesh approved D1 to D12 and gave his D3 reason in [PR #44](https://github.com/JivExperimenters/group-business/pull/44). The promise and voice are still marked for team review below.
 
 **What A and B mean on this page:** the two versions of the site we build and compare for the same task. [A is "Estimate Beside the Form" and B is "Date First, Three Steps"](#two-ways-to-do-the-same-task). They are not the two visual directions in the brand brief; we pick one look and use it for both versions.
 
@@ -61,7 +61,7 @@ Both plans chose the same customer (Devon), the same finish line (an itemized de
 
 Not used: reviews, "trusted by" counts, scarcity, countdowns, delivery guarantees, unlabeled prices. Every number on the page carries the demo label.
 
-**Change from the research:** [brand-studio.md](./brand-studio.md) lists "Honest Transparency & Demo Labeling" as a persuasion element. Transparency is not one of Cialdini's principles, so it stays as a brand rule (every fee on its own line, every number labeled demo) and Commitment takes its slot. Minh approved (D4); Jivitesh pending.
+**Change from the research:** [brand-studio.md](./brand-studio.md) lists "Honest Transparency & Demo Labeling" as a persuasion element. Transparency is not one of Cialdini's principles, so it stays as a brand rule (every fee on its own line, every number labeled demo) and Commitment takes its slot. Both teammates approved this change in D4; Jivitesh's sign-off is recorded in [PR #44](https://github.com/JivExperimenters/group-business/pull/44).
 
 ## Demo Price Rules (Fictional, Same in A and B)
 
@@ -251,8 +251,8 @@ Totals: Jivitesh 12, Minh 16 before D14. After it, Jivitesh 8, Minh 20: T5 and T
 
 | Member | GitHub | Contribution to the Plan |
 | --- | --- | --- |
-| Jivitesh Duddu | [@JivExperimenters](https://github.com/JivExperimenters) | Wrote his own plan, merged to `main` in [PR #12](https://github.com/JivExperimenters/group-business/pull/12): the single-page Version A, finding a saved quote by reference, the green/amber timing badges, the no-hidden-fees rule and the completion-rate measure, all kept here. Reviewing the decisions and task split in [#13](https://github.com/JivExperimenters/group-business/issues/13) and [#19](https://github.com/JivExperimenters/group-business/issues/19); answered review issues #6 to #8 in [PR #9](https://github.com/JivExperimenters/group-business/pull/9). |
-| Minh Nguyen | [@mnguyenht](https://github.com/mnguyenht) | Directed the AI draft on `Minh-Planning` ([#15](https://github.com/JivExperimenters/group-business/issues/15)) and this combined plan ([#19](https://github.com/JivExperimenters/group-business/issues/19)); approved decisions D1 to D12; ran the real-peer check ([#14](https://github.com/JivExperimenters/group-business/issues/14)); opened review issues #6 to #8 and retested the fixes on the live site. |
+| Jivitesh Duddu | [@JivExperimenters](https://github.com/JivExperimenters) | Wrote his own plan, merged to `main` in [PR #12](https://github.com/JivExperimenters/group-business/pull/12): the single-page Version A, finding a saved quote by reference, the green/amber timing badges, the no-hidden-fees rule and the completion-rate measure, all kept here. Approved D1 to D12 and supplied his D3 reason in [PR #44](https://github.com/JivExperimenters/group-business/pull/44); answered research review issues #6 to #8 in [PR #9](https://github.com/JivExperimenters/group-business/pull/9). |
+| Minh Nguyen | [@mnguyenht](https://github.com/mnguyenht) | Directed the AI draft on `Minh-Planning` ([#15](https://github.com/JivExperimenters/group-business/issues/15)) and this combined plan ([#19](https://github.com/JivExperimenters/group-business/issues/19)); approved D1 to D13 and agreed D14 with Jivitesh; ran the real-peer check ([#14](https://github.com/JivExperimenters/group-business/issues/14)); opened review issues #6 to #8 and retested the fixes on the live site. |
 
 ## Peer Explains the Task Back
 
@@ -287,7 +287,7 @@ Totals: Jivitesh 12, Minh 16 before D14. After it, Jivitesh 8, Minh 20: T5 and T
 
 Claude (an AI assistant) drafted Minh's plan on 2026-12-03 from the README, competitors.md, brand-studio.md, peer-feedback.md, docs/index.md and the class Plan pages. It rechecked the Custom Ink quote page and Bonfire's custom page live, viewed the two MoMA records above, and tried NJIT's procurement manual (403) and Cooper Hewitt's Greiman record (blocked by a bot check, not attempted further). No form was submitted.
 
-On 2026-12-05 Claude combined that draft with Jivitesh's plan from `main`, at Minh's request, and logged every difference in [What Each Plan Brought](#what-each-plan-brought). Minh made decisions D9 to D12 that day. Jivitesh's decisions are the rows marked pending above.
+On 2026-12-05 Claude combined that draft with Jivitesh's plan from `main`, at Minh's request, and logged every difference in [What Each Plan Brought](#what-each-plan-brought). Minh made decisions D9 to D12 that day. Jivitesh approved D1 to D12, including his D3 prediction, in [PR #44](https://github.com/JivExperimenters/group-business/pull/44). The brand promise and voice remain pending team review.
 
 ## Tracking Issues
 
