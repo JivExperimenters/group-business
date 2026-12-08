@@ -1,29 +1,52 @@
 import { cn } from "cn"
 import { X } from "reicon-react"
 
+import { DesignPreview } from "@/components/editor/DesignPreview"
 import { TimingBadge } from "@/components/quote/TimingBadge"
 import { Badge } from "@/components/ui/badge"
 import { formatDay, formatMoney } from "@/lib/format"
-import type { SavedRequest } from "@/lib/types"
+import { readDesign } from "@/lib/storage"
+import type { Design, SavedRequest } from "@/lib/types"
 
 /**
  * One saved request as a row card. It is an <li>, so put it inside a <ul>.
  * Pass onDelete to show a small X in the corner (on hover with a mouse, always on touch screens).
  */
 export function RequestItem({ request, onDelete }: { request: SavedRequest; onDelete?: () => void }) {
+  let preview: Design | null = null
+  if (request.version === "B") {
+    try {
+      const saved = readDesign(request.reference)
+      if (saved && (saved.sides.front.length > 0 || saved.sides.back.length > 0)) preview = saved
+    } catch {
+      preview = null
+    }
+  }
+
   return (
     <li
       className="group relative flex flex-col gap-3 rounded-2xl border bg-card p-4 transition-shadow duration-200 hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-5"
     >
-      <div className="flex min-w-0 flex-col gap-1">
-        <p className="text-xl leading-tight font-bold tracking-tight break-words">{request.club}</p>
-        <p className="text-base text-muted-foreground">
-          {request.quantity} shirts · {formatDay(request.eventDate)}
-        </p>
-        <p className="font-mono text-xs tracking-wide text-muted-foreground/80">
-          {request.reference}
-          <span className="font-sans"> · Version {request.version}</span>
-        </p>
+      <div className="flex min-w-0 items-center gap-4">
+        {preview && <DesignPreview design={preview} />}
+        <div className="flex min-w-0 flex-col gap-1">
+          <p className="text-xl leading-tight font-bold tracking-tight break-words">{request.club}</p>
+          <p className="text-base text-muted-foreground">
+            {request.quantity} shirts · {formatDay(request.eventDate)}
+          </p>
+          <p className="font-mono text-xs tracking-wide text-muted-foreground/80">
+            {request.reference}
+            <span className="font-sans"> · Version {request.version}</span>
+          </p>
+          {request.version === "B" && (
+            <a
+              href={`editor.html?ref=${encodeURIComponent(request.reference)}`}
+              className="mt-1 inline-flex min-h-8 self-start items-center text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              Design Shirt
+            </a>
+          )}
+        </div>
       </div>
       <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end sm:text-right">
         <span className="text-2xl leading-none font-extrabold tracking-tight tabular-nums">
